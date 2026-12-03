@@ -2,16 +2,21 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>הרביעיות שלנו 🎨</title>
+  <title>הרביעיות שלנו ✂️🎴</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&family=Heebo:wght@400;700&family=Rubik:wght@400;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Heebo:wght@400;700;800&family=Rubik:wght@400;700;900&family=Varela+Round&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary: #4a90e2;
-      --bg: #f5f7fa;
-      --main-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --primary: #0984e3;
+      --primary-soft: #74b9ff;
+      --paper-cream: #f7fbff;
+      --paper-mint: #c8f7dc;
+      --paper-peach: #ffe5d9;
+      --paper-butter: #fff3b0;
+      --main-font: 'Rubik', system-ui, -apple-system, sans-serif;
+      --paper-shadow: 0 12px 28px rgba(9, 132, 227, 0.12), 0 4px 10px rgba(0, 0, 0, 0.06);
     }
 
     * {
@@ -20,43 +25,120 @@
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--paper-cream);
+      background-image: radial-gradient(rgba(9, 132, 227, 0.06) 1px, transparent 0);
+      background-size: 22px 22px;
       margin: 0;
-      padding: 20px;
-      color: #333;
+      padding: 25px 20px 60px;
+      color: #2d3436;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* שכבות מגזרות נייר ברקע מותאמות למשחק הרביעיות */
+    .paper-layer {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.08));
+    }
+
+    .paper-1 {
+      top: -70px;
+      left: -60px;
+      width: 320px;
+      height: 320px;
+      background: #dff2ff;
+      border-radius: 45% 55% 65% 35% / 40% 50% 50% 60%;
+      animation: paperFloat 10s ease-in-out infinite;
+    }
+
+    .paper-2 {
+      top: 35%;
+      right: -90px;
+      width: 270px;
+      height: 270px;
+      background: var(--paper-mint);
+      border-radius: 62% 38% 46% 54% / 55% 42% 58% 45%;
+      animation: paperFloat 12s ease-in-out infinite reverse;
+    }
+
+    .paper-3 {
+      bottom: -80px;
+      left: 12%;
+      width: 360px;
+      height: 240px;
+      background: var(--paper-butter);
+      border-radius: 55% 45% 30% 70% / 60% 35% 65% 40%;
+      animation: paperFloat 9s ease-in-out infinite;
+    }
+
+    @keyframes paperFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
     }
 
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
-    h1, h2, h3 {
+    h1 {
+      text-align: center;
+      color: #1e3799;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 22px;
+      background: #ffffff;
+      display: table;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 12px 32px;
+      border-radius: 24px;
+      box-shadow: var(--paper-shadow);
+      border: 3px dashed #74b9ff;
+      transform: rotate(-0.8deg);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    h2, h3 {
       text-align: center;
       color: #2c3e50;
+      font-weight: 800;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+      to { opacity: 1; transform: scale(1) rotate(-0.8deg); }
     }
 
     .creator-card {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 26px;
+      box-shadow: var(--paper-shadow);
+      border: 3px solid #ffffff;
       margin-bottom: 30px;
+      position: relative;
     }
 
     .global-settings-box {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 18px;
+      background: #f0f8ff;
+      border: 2px dashed #74b9ff;
+      border-radius: 18px;
+      padding: 20px;
       margin-bottom: 25px;
+      box-shadow: inset 0 2px 8px rgba(116, 185, 255, 0.15);
     }
 
     .global-settings-title {
-      font-weight: bold;
-      color: #1e293b;
+      font-weight: 800;
+      color: #0984e3;
       margin-bottom: 15px;
-      font-size: 16px;
+      font-size: 17px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -64,102 +146,129 @@
 
     .section-divider {
       border: 0;
-      height: 1px;
-      background: #e2e8f0;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #b2bec3 0, #b2bec3 8px, transparent 8px, transparent 16px);
       margin: 25px 0;
     }
 
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
-      font-weight: bold;
-      margin-bottom: 5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #2d3436;
     }
 
     input[type="text"], input[type="color"], select {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
+      padding: 11px 14px;
+      border: 2px solid #dfe6e9;
+      border-radius: 12px;
       font-size: 15px;
-      background: white;
+      background: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(9, 132, 227, 0.12);
     }
 
     input[type="color"] {
-      height: 45px;
+      height: 48px;
       cursor: pointer;
-      padding: 2px;
+      padding: 3px;
+      border-radius: 12px;
     }
 
     .bulk-drop-zone {
-      border: 2px dashed var(--primary);
-      background: #f0f7ff;
-      border-radius: 8px;
-      padding: 20px;
+      border: 3px dashed #0984e3;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%);
+      border-radius: 18px;
+      padding: 24px;
       text-align: center;
       cursor: pointer;
-      margin-bottom: 20px;
-      transition: background 0.2s, border-color 0.2s;
+      margin-bottom: 22px;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 14px rgba(9, 132, 227, 0.08);
     }
 
-    .bulk-drop-zone.dragover {
-      background: #e1f0ff;
-      border-color: #2563eb;
+    .bulk-drop-zone:hover, .bulk-drop-zone.dragover {
+      background: #d8f0ff;
+      transform: translateY(-3px) scale(1.01);
+      border-color: #0652dd;
     }
 
     .bulk-drop-zone p {
-      margin: 0;
-      font-weight: bold;
-      color: #2c3e50;
+      margin: 0 0 4px;
+      font-weight: 800;
+      font-size: 16px;
+      color: #1e3799;
     }
 
     .bulk-drop-zone span {
       font-size: 13px;
-      color: #666;
+      color: #576574;
     }
 
     .items-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
       margin-top: 15px;
     }
 
     .item-box {
-      background: #f9f9f9;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px dashed #bbb;
+      background: #fdfdfd;
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px dashed #b2bec3;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.2s, background 0.2s;
+      gap: 10px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.04);
+      transition: all 0.25s ease;
+    }
+
+    .item-box:hover {
+      transform: translateY(-4px);
+      border-color: #74b9ff;
+      box-shadow: 0 10px 20px rgba(9, 132, 227, 0.1);
     }
 
     .item-box.dragover {
       border-color: var(--primary);
       background: #eef6ff;
+      transform: scale(1.02);
     }
 
     .item-box label {
       font-size: 14px;
+      color: #0984e3;
+      margin-bottom: 0;
     }
 
     .image-preview-container {
       width: 100%;
-      height: 120px;
-      background: #eee;
-      border-radius: 6px;
+      height: 122px;
+      background: #f1f5f9;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #ddd;
+      border: 2px solid #e2e8f0;
       position: relative;
       cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .image-preview-container:hover {
+      transform: scale(1.02);
     }
 
     .image-preview-container img {
@@ -169,54 +278,63 @@
     }
 
     .image-preview-placeholder {
-      font-size: 12px;
-      color: #888;
+      font-size: 12.5px;
+      color: #7f8c8d;
       text-align: center;
-      padding: 5px;
+      padding: 6px;
+      font-weight: 600;
     }
 
     .btn-wrapper {
       position: relative;
-      margin-top: 15px;
+      margin-top: 20px;
     }
 
     .btn {
-      background: #27ae60;
+      background: linear-gradient(180deg, #2ecc71 0%, #27ae60 100%);
       color: white;
       border: none;
-      padding: 12px 24px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 6px;
+      padding: 14px 24px;
+      font-size: 16.5px;
+      font-weight: 800;
+      border-radius: 16px;
       cursor: pointer;
       width: 100%;
-      transition: background 0.2s;
+      box-shadow: 0 6px 0 #1e8449, 0 10px 20px rgba(39, 174, 96, 0.25);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .btn:hover {
-      background: #219150;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #1e8449, 0 14px 24px rgba(39, 174, 96, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1e8449;
     }
 
     .btn-edit-mode {
-      background: #e67e22;
+      background: linear-gradient(180deg, #f39c12 0%, #e67e22 100%);
+      box-shadow: 0 6px 0 #b9770e, 0 10px 20px rgba(230, 126, 34, 0.25);
     }
 
     .btn-edit-mode:hover {
-      background: #d35400;
+      box-shadow: 0 8px 0 #b9770e, 0 14px 24px rgba(230, 126, 34, 0.3);
     }
 
     .toast-popup {
       position: absolute;
-      top: -45px;
+      top: -48px;
       left: 50%;
       transform: translateX(-50%) scale(0.8);
-      background: #2c3e50;
+      background: #2d3436;
       color: white;
-      padding: 8px 16px;
-      border-radius: 20px;
+      padding: 9px 18px;
+      border-radius: 22px;
       font-size: 14px;
-      font-weight: bold;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
       opacity: 0;
       pointer-events: none;
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
@@ -224,71 +342,66 @@
       z-index: 10;
     }
 
-    .toast-popup.error {
-      background: #e74c3c;
-    }
-
-    .toast-popup.show {
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
-    }
+    .toast-popup.error { background: #e74c3c; }
+    .toast-popup.show { opacity: 1; transform: translateX(-50%) scale(1); }
 
     .btn-print {
-      background: #2980b9;
-      margin-bottom: 20px;
-      margin-top: 20px;
+      background: linear-gradient(180deg, #3498db 0%, #2980b9 100%);
+      box-shadow: 0 6px 0 #1f618d, 0 10px 20px rgba(41, 128, 185, 0.25);
+      margin-bottom: 24px;
+      margin-top: 10px;
     }
 
     .btn-print:hover {
-      background: #1c5980;
+      box-shadow: 0 8px 0 #1f618d, 0 14px 24px rgba(41, 128, 185, 0.3);
     }
 
-        .quartet-group {
-      background: white;
-      border: 2px solid #ddd;
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 25px;
+    .quartet-group {
+      background: #ffffff;
+      border: 3px solid #ffffff;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 28px;
       position: relative;
+      box-shadow: var(--paper-shadow);
+      animation: popIn 0.4s ease;
     }
 
     /* Loader Styles */
     .loader-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(255, 255, 255, 0.95);
+      inset: 0;
+      background: rgba(247, 251, 255, 0.94);
       display: none;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       z-index: 10000;
+      backdrop-filter: blur(4px);
     }
 
     .loader-cards {
       position: relative;
-      width: 100px;
-      height: 100px;
-      margin-bottom: 20px;
-      animation: spin 2s linear infinite;
+      width: 104px;
+      height: 104px;
+      margin-bottom: 22px;
+      animation: spin 2.2s linear infinite;
     }
 
     .loader-card {
       position: absolute;
-      width: 30px;
-      height: 45px;
+      width: 32px;
+      height: 46px;
       background: white;
-      border: 2px solid var(--primary);
-      border-radius: 4px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      border: 3px solid var(--primary);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(9, 132, 227, 0.2);
     }
 
-    .loader-card:nth-child(1) { top: 0; left: 35px; transform: rotate(0deg); }
-    .loader-card:nth-child(2) { top: 35px; right: 0; transform: rotate(90deg); }
-    .loader-card:nth-child(3) { bottom: 0; left: 35px; transform: rotate(180deg); }
-    .loader-card:nth-child(4) { top: 35px; left: 0; transform: rotate(270deg); }
+    .loader-card:nth-child(1) { top: 0; left: 36px; background: #e3f2fd; }
+    .loader-card:nth-child(2) { top: 29px; right: 0; transform: rotate(90deg); background: #e0f2f1; }
+    .loader-card:nth-child(3) { bottom: 0; left: 36px; background: #fff8e1; }
+    .loader-card:nth-child(4) { top: 29px; left: 0; transform: rotate(270deg); background: #fce4ec; }
 
     @keyframes spin {
       from { transform: rotate(0deg); }
@@ -296,24 +409,23 @@
     }
 
     .loader-text {
-      font-size: 1.2rem;
-      font-weight: bold;
+      font-size: 1.25rem;
+      font-weight: 800;
       color: var(--primary);
     }
-
 
     .quartet-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #eee;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e2e8f0;
     }
 
     .quartet-title {
-      font-weight: bold;
-      font-size: 16px;
+      font-weight: 800;
+      font-size: 17px;
       color: #2c3e50;
     }
 
@@ -324,63 +436,53 @@
 
     .btn-action {
       border: none;
-      padding: 6px 12px;
-      border-radius: 4px;
+      padding: 7px 14px;
+      border-radius: 10px;
       cursor: pointer;
       font-size: 13px;
-      font-weight: bold;
-      transition: opacity 0.2s;
+      font-weight: 700;
+      transition: transform 0.2s, opacity 0.2s;
     }
 
-    .btn-action:hover {
-      opacity: 0.85;
-    }
-
-    .btn-edit {
-      background: #f39c12;
-      color: white;
-    }
-
-    .btn-delete {
-      background: #e74c3c;
-      color: white;
-    }
+    .btn-action:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-edit { background: #f39c12; color: white; }
+    .btn-delete { background: #e74c3c; color: white; }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
       justify-content: center;
     }
 
-        .game-card {
+    .game-card {
       width: 6.2cm;
       height: 9.0cm;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
       margin: 0 auto;
       page-break-inside: avoid;
       border: 2px solid rgba(0,0,0,0.08);
       position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
+    .game-card:hover {
+      transform: translateY(-6px) rotate(0.8deg);
+    }
 
-    .corners-rounded .game-card {
-      border-radius: 12px;
-    }
-    .corners-sharp .game-card {
-      border-radius: 0px;
-    }
+    .corners-rounded .game-card { border-radius: 14px; }
+    .corners-sharp .game-card { border-radius: 0px; }
 
     .card-header {
       padding: 8px;
       color: white;
       text-align: center;
-      font-weight: bold;
+      font-weight: 800;
       font-size: 14px;
       text-shadow: 0 1px 2px rgba(0,0,0,0.3);
       letter-spacing: 0.5px;
@@ -389,7 +491,7 @@
     }
 
     .card-image-wrapper {
-      padding: 8px 12px 0 12px;
+      padding: 8px 12px 0;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -402,8 +504,8 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.5);
-      box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.06);
     }
 
     .card-image-container img {
@@ -442,37 +544,71 @@
       padding: 3px 6px;
       border-radius: 6px;
       color: #444;
-      background: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.5);
       border: 1px solid rgba(0,0,0,0.03);
     }
 
     .card-list-item.active {
-      font-weight: bold;
+      font-weight: 800;
       color: #000;
       background: white;
       box-shadow: 0 2px 4px rgba(0,0,0,0.08);
       border-right: 4px solid currentColor;
     }
 
-        @media print {
+    .home-nav-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      border: 2px solid #e2e8f0;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .home-nav-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+      background-color: #f8fafc;
+      color: #0984e3;
+    }
+
+    .home-nav-btn .icon {
+      font-size: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .home-nav-btn:hover .icon {
+      transform: rotate(-10deg) scale(1.1);
+    }
+
+    @media print {
+      .home-nav-btn, .paper-layer, .no-print { display: none !important; }
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-
       body { background: white; padding: 0; margin: 0; }
-      .no-print { display: none !important; }
-
       .quartet-group {
         border: none;
         padding: 0;
         margin: 0;
-        display: contents; /* Makes cards direct children of printArea for grid */
+        box-shadow: none;
+        display: contents;
       }
-
       .quartet-toolbar { display: none !important; }
-
-            #printArea {
+      #printArea {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 3mm;
@@ -480,11 +616,7 @@
         width: 100%;
         justify-items: center;
       }
-
-      .cards-grid {
-        display: contents;
-      }
-
+      .cards-grid { display: contents; }
       .game-card {
         width: 6.2cm;
         height: 9.0cm;
@@ -494,519 +626,435 @@
         page-break-inside: avoid;
         break-inside: avoid;
       }
-
       @page {
         size: A4 portrait;
         margin: 8mm;
       }
-
     }
-
   </style>
 </head>
 <body>
-    <!-- כפתור חזרה לדף הבית - קוד עצמאי -->
-    <style>
-        .home-nav-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #ffffff;
-            color: #2c3e50;
-            text-decoration: none;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            padding: 10px 18px;
-            border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-            border: 1px solid #e2e8f0;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
+  <div class="paper-layer paper-1"></div>
+  <div class="paper-layer paper-2"></div>
+  <div class="paper-layer paper-3"></div>
 
-            .home-nav-btn:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-                background-color: #f8fafc;
-                color: #2b6cb0;
-            }
+  <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
+    <span class="icon">🏠</span>
+    <span>למשחקים אחרים</span>
+  </a>
 
-            .home-nav-btn .icon {
-                font-size: 18px;
-            }
+  <div class="container">
+    <div class="no-print">
+      <h1>✂️ הרביעיות שלנו 🎨</h1>
 
-        /* הסתרת הכפתור בזמן הדפסה */
-        @media print {
-            .home-nav-btn {
-                display: none !important;
-            }
-        }
-    </style>
+      <div id="loaderOverlay" class="loader-overlay">
+        <div class="loader-cards">
+          <div class="loader-card"></div>
+          <div class="loader-card"></div>
+          <div class="loader-card"></div>
+          <div class="loader-card"></div>
+        </div>
+        <div id="loaderText" class="loader-text">מכין את הרביעייה...</div>
+      </div>
 
-    <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
-        <span class="icon">🏠</span>
-        <span>למשחקים אחרים</span>
-    </a>
+      <div class="creator-card" id="formCard">
+        <div class="global-settings-box">
+          <div class="global-settings-title">✨ איך הקלפים ייראו?</div>
 
-    <div class="container">
-        <div class="no-print">
-            <h1>הרביעיות שלנו 🎨</h1>
+          <div class="form-group">
+            <label for="fontSelect">🔤 פונט לטקסט של הקלפים</label>
+            <select id="fontSelect" onchange="changeGlobalFont(this.value)">
+              <option value="system-ui, -apple-system, sans-serif">ברירת מחדל של המערכת</option>
+              <option value="'Assistant', sans-serif">Assistant (אסיסטנט)</option>
+              <option value="'Heebo', sans-serif">Heebo (היבו)</option>
+              <option value="'Rubik', sans-serif">Rubik (רוביק)</option>
+              <option value="'Varela Round', sans-serif">Varela Round (ורלה עגול)</option>
+              <option value="'Arial', sans-serif">Arial</option>
+            </select>
+          </div>
 
-            <!-- Loader Overlay -->
-            <div id="loaderOverlay" class="loader-overlay">
-                <div class="loader-cards">
-                    <div class="loader-card"></div>
-                    <div class="loader-card"></div>
-                    <div class="loader-card"></div>
-                    <div class="loader-card"></div>
-                </div>
-                <div id="loaderText" class="loader-text">מכין את הרביעייה...</div>
-            </div>
-
-
-            <div class="creator-card" id="formCard">
-
-                <div class="global-settings-box">
-                    <div class="global-settings-title">איך הקלפים ייראו?</div>
-
-                    <div class="form-group">
-                        <label for="fontSelect">פונט לטקסט של הקלפים</label>
-                        <select id="fontSelect" onchange="changeGlobalFont(this.value)">
-                            <option value="system-ui, -apple-system, sans-serif">ברירת מחדל של המערכת</option>
-                            <option value="'Assistant', sans-serif">Assistant (אסיסטנט)</option>
-                            <option value="'Heebo', sans-serif">Heebo (היבו)</option>
-                            <option value="'Rubik', sans-serif">Rubik (רוביק)</option>
-                            <option value="'Varela Round', sans-serif">Varela Round (ורלה עגול)</option>
-                            <option value="'Arial', sans-serif">Arial</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="cardCorners">סגנון פינות לכל הקלפים:</label>
-                        <select id="cardCorners" onchange="changeGlobalCorners(this.value)">
-                            <option value="corners-rounded">פינות מעוגלות (קלאסי)</option>
-                            <option value="corners-sharp">פינות שפיציות / ישרות</option>
-                        </select>
-                    </div>
-                </div>
-
-                <hr class="section-divider">
-
-                <h2 id="formTitle">הגדרת רביעייה</h2>
-
-                <div class="form-group">
-                    <label for="categoryTitle">שם הקטגוריה:</label>
-                    <input type="text" id="categoryTitle" placeholder="הכניסו את שם הקטגוריה">
-                </div>
-
-                <div class="form-group">
-                    <label for="themeColor">צבע הקטגוריה:</label>
-                    <input type="color" id="themeColor" value="#4a90e2">
-                </div>
-
-                <div class="form-group">
-                    <label for="maskStyle">סגנון חיתוך ואפקטים לתמונה:</label>
-                    <select id="maskStyle">
-                        <optgroup label="חיתוכים וצורות">
-                            <option value="mask-rounded">פינות מעוגלות רכות</option>
-                            <option value="mask-arch">קשת מעוגלת</option>
-                            <option value="mask-ellipse">אליפסה / עיגול</option>
-                            <option value="mask-hexagon">משושה גיאומטרי</option>
-                            <option value="mask-diamond">מעוין</option>
-                            <option value="mask-shield">מגן / קלאסי</option>
-                        </optgroup>
-                        <optgroup label="אפקטים וקצוות מיוחדים">
-                            <option value="mask-feather">קצוות מטושטשים / רכים (Feather)</option>
-                            <option value="mask-rough">חיספוס וינטג' / מסגרת ידנית</option>
-                            <option value="mask-blob">בועה דינמית</option>
-                        </optgroup>
-                    </select>
-                </div>
-
-                <div class="bulk-drop-zone" id="bulkDropZone" onclick="document.getElementById('bulkFileInput').click()">
-                    <p>🖼️ גררו לכאן 4 תמונות בבת אחת (או לחצו לבחירה)</p>
-                    <span>התמונות ישובצו אוטומטית בארבעת הקלפים</span>
-                    <input type="file" id="bulkFileInput" accept="image/*" multiple style="display: none;">
-                </div>
-
-                <h3>4 הקלפים ברביעייה:</h3>
-                <div class="items-grid">
-                    <div class="item-box" id="box1">
-                        <label>קלף 1:</label>
-                        <input type="text" id="item1" placeholder="כתבו כאן תיאור לתמונה">
-                        <div class="image-preview-container" id="preview1">
-                            <span class="image-preview-placeholder">גררו תמונה לכאן</span>
-                        </div>
-                        <input type="file" accept="image/*" id="img1" style="display:none;">
-                    </div>
-
-                    <div class="item-box" id="box2">
-                        <label>קלף 2:</label>
-                        <input type="text" id="item2" placeholder="כתבו כאן תיאור לתמונה">
-                        <div class="image-preview-container" id="preview2">
-                            <span class="image-preview-placeholder">גררו תמונה לכאן</span>
-                        </div>
-                        <input type="file" accept="image/*" id="img2" style="display:none;">
-                    </div>
-
-                    <div class="item-box" id="box3">
-                        <label>קלף 3:</label>
-                        <input type="text" id="item3" placeholder="כתבו כאן תיאור לתמונה">
-                        <div class="image-preview-container" id="preview3">
-                            <span class="image-preview-placeholder">גררו תמונה לכאן</span>
-                        </div>
-                        <input type="file" accept="image/*" id="img3" style="display:none;">
-                    </div>
-
-                    <div class="item-box" id="box4">
-                        <label>קלף 4:</label>
-                        <input type="text" id="item4" placeholder="כתבו כאן תיאור לתמונה">
-                        <div class="image-preview-container" id="preview4">
-                            <span class="image-preview-placeholder">גררו תמונה לכאן</span>
-                        </div>
-                        <input type="file" accept="image/*" id="img4" style="display:none;">
-                    </div>
-                </div>
-
-                <div class="btn-wrapper">
-                    <div class="toast-popup" id="toastPopup">✨ הרביעייה נוצרה בהצלחה!</div>
-                    <button class="btn" id="submitBtn" onclick="saveQuartet()">הוסף רביעייה למשחק</button>
-                </div>
-            </div>
-
-            <button class="btn btn-print" onclick="prepareAndPrint()">🖨️ הדפס / שמור כ-PDF</button>
-
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="cardCorners">📐 סגנון פינות לכל הקלפים:</label>
+            <select id="cardCorners" onchange="changeGlobalCorners(this.value)">
+              <option value="corners-rounded">פינות מעוגלות (קלאסי)</option>
+              <option value="corners-sharp">פינות שפיציות / ישרות</option>
+            </select>
+          </div>
         </div>
 
-        <div id="printArea" class="corners-rounded">
-            <!-- הרביעיות יוצגו כאן -->
+        <hr class="section-divider">
+
+        <h2 id="formTitle">🃏 הגדרת רביעייה</h2>
+
+        <div class="form-group">
+          <label for="categoryTitle">🏷️ שם הקטגוריה:</label>
+          <input type="text" id="categoryTitle" placeholder="הכניסו את שם הקטגוריה (למשל: חיות מחמד)">
         </div>
+
+        <div class="form-group">
+          <label for="themeColor">🎨 צבע הקטגוריה:</label>
+          <input type="color" id="themeColor" value="#4a90e2">
+        </div>
+
+        <div class="form-group">
+          <label for="maskStyle">✂️ סגנון חיתוך ואפקטים לתמונה:</label>
+          <select id="maskStyle">
+            <optgroup label="חיתוכים וצורות">
+              <option value="mask-rounded">פינות מעוגלות רכות</option>
+              <option value="mask-arch">קשת מעוגלת</option>
+              <option value="mask-ellipse">אליפסה / עיגול</option>
+              <option value="mask-hexagon">משושה גיאומטרי</option>
+              <option value="mask-diamond">מעוין</option>
+              <option value="mask-shield">מגן / קלאסי</option>
+            </optgroup>
+            <optgroup label="אפקטים וקצוות מיוחדים">
+              <option value="mask-feather">קצוות מטושטשים / רכים (Feather)</option>
+              <option value="mask-rough">חיספוס וינטג' / מסגרת ידנית</option>
+              <option value="mask-blob">בועה דינמית</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="bulk-drop-zone" id="bulkDropZone" onclick="document.getElementById('bulkFileInput').click()">
+          <p>🖼️ גררו לכאן 4 תמונות בבת אחת (או לחצו לבחירה)</p>
+          <span>התמונות ישובצו אוטומטית בארבעת הקלפים ✨</span>
+          <input type="file" id="bulkFileInput" accept="image/*" multiple style="display: none;">
+        </div>
+
+        <h3>🎴 4 הקלפים ברביעייה:</h3>
+        <div class="items-grid">
+          <div class="item-box" id="box1">
+            <label>קלף 1:</label>
+            <input type="text" id="item1" placeholder="כתבו כאן תיאור לתמונה">
+            <div class="image-preview-container" id="preview1">
+              <span class="image-preview-placeholder">📷 גררו או לחצו לתמונה</span>
+            </div>
+            <input type="file" accept="image/*" id="img1" style="display:none;">
+          </div>
+
+          <div class="item-box" id="box2">
+            <label>קלף 2:</label>
+            <input type="text" id="item2" placeholder="כתבו כאן תיאור לתמונה">
+            <div class="image-preview-container" id="preview2">
+              <span class="image-preview-placeholder">📷 גררו או לחצו לתמונה</span>
+            </div>
+            <input type="file" accept="image/*" id="img2" style="display:none;">
+          </div>
+
+          <div class="item-box" id="box3">
+            <label>קלף 3:</label>
+            <input type="text" id="item3" placeholder="כתבו כאן תיאור לתמונה">
+            <div class="image-preview-container" id="preview3">
+              <span class="image-preview-placeholder">📷 גררו או לחצו לתמונה</span>
+            </div>
+            <input type="file" accept="image/*" id="img3" style="display:none;">
+          </div>
+
+          <div class="item-box" id="box4">
+            <label>קלף 4:</label>
+            <input type="text" id="item4" placeholder="כתבו כאן תיאור לתמונה">
+            <div class="image-preview-container" id="preview4">
+              <span class="image-preview-placeholder">📷 גררו או לחצו לתמונה</span>
+            </div>
+            <input type="file" accept="image/*" id="img4" style="display:none;">
+          </div>
+        </div>
+
+        <div class="btn-wrapper">
+          <div class="toast-popup" id="toastPopup">✨ הרביעייה נוצרה בהצלחה!</div>
+          <button class="btn" id="submitBtn" onclick="saveQuartet()">➕ הוסף רביעייה למשחק</button>
+        </div>
+      </div>
+
+      <button class="btn btn-print" onclick="prepareAndPrint()">🖨️ הדפס / שמור כ-PDF</button>
     </div>
 
-    <script>
-        let loadedImages = ['', '', '', ''];
-        let quartetsList = [];
-        let editingIndex = null;
+    <div id="printArea" class="corners-rounded"></div>
+  </div>
 
-        function getRandomColor() {
-            const letters = '0123456789ABCDEF';
-            let color = '#';
-            for (let i = 0; i < 6; i++) {
-                color += letters[Math.floor(Math.random() * 16)];
-            }
-            return color;
+  <script>
+    let loadedImages = ['', '', '', ''];
+    let quartetsList = [];
+    let editingIndex = null;
+
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    function changeGlobalFont(fontFamily) {
+      document.documentElement.style.setProperty('--main-font', fontFamily);
+    }
+
+    function changeGlobalCorners(cornerClass) {
+      document.getElementById('printArea').className = cornerClass;
+    }
+
+    function displayPreview(index, dataUrl) {
+      loadedImages[index] = dataUrl || '';
+      const previewContainer = document.getElementById(`preview${index + 1}`);
+      if (dataUrl) {
+        previewContainer.innerHTML = `<img src="${dataUrl}" alt="תמונה ${index + 1}">`;
+      } else {
+        previewContainer.innerHTML = `<span class="image-preview-placeholder">📷 גררו או לחצו לתמונה</span>`;
+      }
+    }
+
+    function handleFiles(files) {
+      const imageFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
+      imageFiles.slice(0, 4).forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (e) => displayPreview(idx, e.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const bulkZone = document.getElementById('bulkDropZone');
+    const bulkInput = document.getElementById('bulkFileInput');
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      bulkZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        bulkZone.classList.add('dragover');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      bulkZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        bulkZone.classList.remove('dragover');
+      }, false);
+    });
+
+    bulkZone.addEventListener('drop', (e) => handleFiles(e.dataTransfer.files));
+    bulkInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+    for (let i = 1; i <= 4; i++) {
+      const box = document.getElementById(`box${i}`);
+      const index = i - 1;
+
+      ['dragenter', 'dragover'].forEach(eventName => {
+        box.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          box.classList.add('dragover');
+        }, false);
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        box.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          box.classList.remove('dragover');
+        }, false);
+      });
+
+      box.addEventListener('drop', (e) => {
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && files[0].type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = (evt) => displayPreview(index, evt.target.result);
+          reader.readAsDataURL(files[0]);
         }
+      });
 
-        function changeGlobalFont(fontFamily) {
-            document.documentElement.style.setProperty('--main-font', fontFamily);
+      document.getElementById(`preview${i}`).addEventListener('click', () => {
+        document.getElementById(`img${i}`).click();
+      });
+
+      document.getElementById(`img${i}`).addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          const reader = new FileReader();
+          reader.onload = (evt) => displayPreview(index, evt.target.result);
+          reader.readAsDataURL(e.target.files[0]);
         }
+      });
+    }
 
-        function changeGlobalCorners(cornerClass) {
-            const printArea = document.getElementById('printArea');
-            printArea.className = cornerClass;
-        }
+    function hexToLightRgba(hex, opacity = 0.14) {
+      let c = hex.replace('#', '');
+      if (c.length === 3) {
+        c = c.split('').map(char => char + char).join('');
+      }
+      const r = parseInt(c.substring(0, 2), 16) || 0;
+      const g = parseInt(c.substring(2, 4), 16) || 0;
+      const b = parseInt(c.substring(4, 6), 16) || 0;
+      return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+    }
 
-        function displayPreview(index, dataUrl) {
-            loadedImages[index] = dataUrl || '';
-            const previewContainer = document.getElementById(`preview${index + 1}`);
-            if (dataUrl) {
-                previewContainer.innerHTML = `<img src="${dataUrl}" alt="תמונה ${index + 1}">`;
-            } else {
-                previewContainer.innerHTML = `<span class="image-preview-placeholder">גררו תמונה לכאן</span>`;
-            }
-        }
+    function triggerToast(message, isError = false) {
+      const toast = document.getElementById('toastPopup');
+      toast.textContent = message;
+      toast.className = 'toast-popup' + (isError ? ' error' : '');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
 
-        function handleFiles(files) {
-            const imageFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
-            imageFiles.slice(0, 4).forEach((file, idx) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    displayPreview(idx, e.target.result);
-                };
-                reader.readAsDataURL(file);
-            });
-        }
+    function showLoader(text, duration = 1200) {
+      const loader = document.getElementById('loaderOverlay');
+      document.getElementById('loaderText').textContent = text;
+      loader.style.display = 'flex';
+      return new Promise(resolve => {
+        setTimeout(() => {
+          loader.style.display = 'none';
+          resolve();
+        }, duration);
+      });
+    }
 
-        const bulkZone = document.getElementById('bulkDropZone');
-        const bulkInput = document.getElementById('bulkFileInput');
+    async function prepareAndPrint() {
+      await showLoader('מכין את הקבצים להדפסה... 🖨️', 1600);
+      window.print();
+    }
 
-        ['dragenter', 'dragover'].forEach(eventName => {
-            bulkZone.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                bulkZone.classList.add('dragover');
-            }, false);
-        });
+    async function saveQuartet() {
+      const title = document.getElementById('categoryTitle').value.trim();
+      const color = document.getElementById('themeColor').value.toLowerCase();
+      const maskStyle = document.getElementById('maskStyle').value;
 
-        ['dragleave', 'drop'].forEach(eventName => {
-            bulkZone.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                bulkZone.classList.remove('dragover');
-            }, false);
-        });
+      if (!title) {
+        triggerToast('⚠️ נא להזין שם קטגוריה', true);
+        return;
+      }
 
-        bulkZone.addEventListener('drop', (e) => {
-            const dt = e.dataTransfer;
-            handleFiles(dt.files);
-        });
+      const isColorDuplicate = quartetsList.some((q, idx) => {
+        if (editingIndex !== null && idx === editingIndex) return false;
+        return q.color.toLowerCase() === color;
+      });
 
-        bulkInput.addEventListener('change', (e) => {
-            handleFiles(e.target.files);
-        });
+      if (isColorDuplicate) {
+        triggerToast('⚠️ צבע זה כבר נמצא בשימוש, יש לבחור צבע שונה!', true);
+        return;
+      }
 
-        for (let i = 1; i <= 4; i++) {
-            const box = document.getElementById(`box${i}`);
-            const index = i - 1;
+      await showLoader(editingIndex !== null ? 'מעדכן רביעייה...' : 'יוצר רביעייה חדשה...', 1100);
 
-            ['dragenter', 'dragover'].forEach(eventName => {
-                box.addEventListener(eventName, (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    box.classList.add('dragover');
-                }, false);
-            });
+      const items = [
+        document.getElementById('item1').value.trim() || 'פריט 1',
+        document.getElementById('item2').value.trim() || 'פריט 2',
+        document.getElementById('item3').value.trim() || 'פריט 3',
+        document.getElementById('item4').value.trim() || 'פריט 4'
+      ];
 
-            ['dragleave', 'drop'].forEach(eventName => {
-                box.addEventListener(eventName, (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    box.classList.remove('dragover');
-                }, false);
-            });
+      const quartetData = {
+        title,
+        color,
+        maskStyle,
+        items,
+        images: [...loadedImages]
+      };
 
-            box.addEventListener('drop', (e) => {
-                const dt = e.dataTransfer;
-                const files = dt.files;
-                if (files.length > 0 && files[0].type.startsWith('image/')) {
-                    const reader = new FileReader();
-                    reader.onload = (evt) => {
-                        displayPreview(index, evt.target.result);
-                    };
-                    reader.readAsDataURL(files[0]);
-                }
-            });
+      if (editingIndex !== null) {
+        quartetsList[editingIndex] = quartetData;
+        triggerToast('✨ הרביעייה עודכנה בהצלחה!');
+      } else {
+        quartetsList.push(quartetData);
+        triggerToast('✨ הרביעייה נוצרה בהצלחה!');
+      }
 
-            document.getElementById(`preview${i}`).addEventListener('click', () => {
-                document.getElementById(`img${i}`).click();
-            });
+      resetForm();
+      renderAllQuartets();
+    }
 
-            document.getElementById(`img${i}`).addEventListener('change', (e) => {
-                if (e.target.files.length > 0) {
-                    const reader = new FileReader();
-                    reader.onload = (evt) => {
-                        displayPreview(index, evt.target.result);
-                    };
-                    reader.readAsDataURL(e.target.files[0]);
-                }
-            });
-        }
+    function resetForm() {
+      editingIndex = null;
+      document.getElementById('categoryTitle').value = '';
+      document.getElementById('themeColor').value = getRandomColor();
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`item${i}`).value = '';
+        displayPreview(i - 1, '');
+      }
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.textContent = '➕ הוסף רביעייה למשחק';
+      submitBtn.classList.remove('btn-edit-mode');
+      document.getElementById('formTitle').textContent = '🃏 הגדרת רביעייה';
+    }
 
-        function hexToLightRgba(hex, opacity = 0.12) {
-            let c = hex.replace('#', '');
-            if (c.length === 3) {
-                c = c.split('').map(char => char + char).join('');
-            }
-            const r = parseInt(c.substring(0, 2), 16) || 0;
-            const g = parseInt(c.substring(2, 4), 16) || 0;
-            const b = parseInt(c.substring(4, 6), 16) || 0;
-            return `rgba(${r}, ${g}, ${b}, ${opacity})`;
-        }
+    function editQuartet(index) {
+      editingIndex = index;
+      const q = quartetsList[index];
 
-        function triggerToast(message, isError = false) {
-            const toast = document.getElementById('toastPopup');
-            toast.textContent = message;
-            if (isError) {
-                toast.classList.add('error');
-            } else {
-                toast.classList.remove('error');
-            }
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
+      document.getElementById('categoryTitle').value = q.title;
+      document.getElementById('themeColor').value = q.color;
+      document.getElementById('maskStyle').value = q.maskStyle;
 
-        function showLoader(text, duration = 1500) {
-            const loader = document.getElementById('loaderOverlay');
-            const loaderText = document.getElementById('loaderText');
-            loaderText.textContent = text;
-            loader.style.display = 'flex';
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`item${i + 1}`).value = q.items[i];
+        displayPreview(i, q.images[i]);
+      }
 
-            return new Promise(resolve => {
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                    resolve();
-                }, duration);
-            });
-        }
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.textContent = '💾 עדכן רביעייה';
+      submitBtn.classList.add('btn-edit-mode');
+      document.getElementById('formTitle').textContent = `✏️ עריכת רביעייה: ${q.title}`;
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
+    }
 
-        async function prepareAndPrint() {
-            await showLoader('מכין את הקבצים להדפסה...', 2000);
-            window.print();
-        }
+    function deleteQuartet(index) {
+      if (confirm('האם למחוק את הרביעייה הזו?')) {
+        quartetsList.splice(index, 1);
+        if (editingIndex === index) resetForm();
+        renderAllQuartets();
+      }
+    }
 
-        async function saveQuartet() {
-            const title = document.getElementById('categoryTitle').value.trim();
-            const color = document.getElementById('themeColor').value.toLowerCase();
-            const maskStyle = document.getElementById('maskStyle').value;
+    function renderAllQuartets() {
+      const printArea = document.getElementById('printArea');
+      printArea.innerHTML = '';
 
-            if (!title) {
-                triggerToast('⚠️ נא להזין שם קטגוריה', true);
-                return;
-            }
+      quartetsList.forEach((q, qIndex) => {
+        const groupWrapper = document.createElement('div');
+        groupWrapper.className = 'quartet-group';
+        const cardBgColor = hexToLightRgba(q.color, 0.14);
 
-            const isColorDuplicate = quartetsList.some((q, idx) => {
-                if (editingIndex !== null && idx === editingIndex) return false;
-                return q.color.toLowerCase() === color;
-            });
+        let cardsHTML = '';
+        for (let i = 0; i < 4; i++) {
+          let listHTML = '';
+          q.items.forEach((itemText, index) => {
+            const isActive = index === i ? 'active' : '';
+            const activeStyle = index === i ? `style="border-right-color: ${q.color};"` : '';
+            listHTML += `<div class="card-list-item ${isActive}" ${activeStyle}>${index + 1}. ${itemText}</div>`;
+          });
 
-            if (isColorDuplicate) {
-                triggerToast('⚠️ צבע זה כבר נמצא בשימוש, יש לבחור צבע שונה!', true);
-                return;
-            }
+          const imgSrc = q.images[i] || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="%23ccc" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
 
-            await showLoader(editingIndex !== null ? 'מעדכן רביעייה...' : 'יוצר רביעייה חדשה...', 1200);
-
-            const items = [
-
-                document.getElementById('item1').value.trim() || 'פריט 1',
-                document.getElementById('item2').value.trim() || 'פריט 2',
-                document.getElementById('item3').value.trim() || 'פריט 3',
-                document.getElementById('item4').value.trim() || 'פריט 4'
-            ];
-
-            const quartetData = {
-                title,
-                color,
-                maskStyle,
-                items,
-                images: [...loadedImages]
-            };
-
-            if (editingIndex !== null) {
-                quartetsList[editingIndex] = quartetData;
-                triggerToast('✨ הרביעייה עודכנה בהצלחה!');
-                resetForm();
-            } else {
-                quartetsList.push(quartetData);
-                triggerToast('✨ הרביעייה נוצרה בהצלחה!');
-                resetForm();
-            }
-
-            renderAllQuartets();
-        }
-
-        function resetForm() {
-            editingIndex = null;
-            document.getElementById('categoryTitle').value = '';
-            document.getElementById('themeColor').value = getRandomColor(); // הגרלת צבע רנדומלי במיאוס
-            for (let i = 1; i <= 4; i++) {
-                document.getElementById(`item${i}`).value = '';
-                displayPreview(i - 1, '');
-            }
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.textContent = 'הוסף רביעייה למשחק';
-            submitBtn.classList.remove('btn-edit-mode');
-            document.getElementById('formTitle').textContent = 'הגדרת רביעייה';
-        }
-
-        function editQuartet(index) {
-            editingIndex = index;
-            const q = quartetsList[index];
-
-            document.getElementById('categoryTitle').value = q.title;
-            document.getElementById('themeColor').value = q.color;
-            document.getElementById('maskStyle').value = q.maskStyle;
-
-            for (let i = 0; i < 4; i++) {
-                document.getElementById(`item${i + 1}`).value = q.items[i];
-                displayPreview(i, q.images[i]);
-            }
-
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.textContent = 'עדכן רביעייה';
-            submitBtn.classList.add('btn-edit-mode');
-            document.getElementById('formTitle').textContent = `עריכת רביעייה: ${q.title}`;
-
-            document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function deleteQuartet(index) {
-            if (confirm('האם למחוק את הרביעייה הזו?')) {
-                quartetsList.splice(index, 1);
-                if (editingIndex === index) {
-                    resetForm();
-                }
-                renderAllQuartets();
-            }
-        }
-
-        function renderAllQuartets() {
-            const printArea = document.getElementById('printArea');
-            printArea.innerHTML = '';
-
-            quartetsList.forEach((q, qIndex) => {
-                const groupWrapper = document.createElement('div');
-                groupWrapper.className = 'quartet-group';
-
-                const cardBgColor = hexToLightRgba(q.color, 0.12);
-
-                let cardsHTML = '';
-                for (let i = 0; i < 4; i++) {
-                    let listHTML = '';
-                    q.items.forEach((itemText, index) => {
-                        const isActive = index === i ? 'active' : '';
-                        const activeStyle = index === i ? `style="border-right-color: ${q.color};"` : '';
-                        listHTML += `<div class="card-list-item ${isActive}" ${activeStyle}>${index + 1}. ${itemText}</div>`;
-                    });
-
-                    const imgSrc = q.images[i] || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="%23ccc" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
-
-                    cardsHTML += `
-              <div class="game-card" style="background-color: ${cardBgColor};">
-                <div class="card-header" style="background-color: ${q.color};">
-                  ${q.title}
-                </div>
-                <div class="card-image-wrapper">
-                  <div class="card-image-container ${q.maskStyle}">
-                    <img src="${imgSrc}" alt="${q.items[i]}">
-                  </div>
-                </div>
-                <div class="card-list">
-                  ${listHTML}
+          cardsHTML += `
+            <div class="game-card" style="background-color: ${cardBgColor};">
+              <div class="card-header" style="background-color: ${q.color};">${q.title}</div>
+              <div class="card-image-wrapper">
+                <div class="card-image-container ${q.maskStyle}">
+                  <img src="${imgSrc}" alt="${q.items[i]}">
                 </div>
               </div>
-            `;
-                }
-
-                groupWrapper.innerHTML = `
-            <div class="quartet-toolbar">
-              <div class="quartet-title">רביעייה: ${q.title}</div>
-              <div class="quartet-actions">
-                <button class="btn-action btn-edit" onclick="editQuartet(${qIndex})">✏️ ערוך</button>
-                <button class="btn-action btn-delete" onclick="deleteQuartet(${qIndex})">🗑️ מחק</button>
-              </div>
-            </div>
-            <div class="cards-grid">
-              ${cardsHTML}
+              <div class="card-list">${listHTML}</div>
             </div>
           `;
-
-                printArea.appendChild(groupWrapper);
-            });
         }
 
-        // הגרלת צבע התחלתי בעת טעינת הדף
-        window.onload = function () {
-            document.getElementById('themeColor').value = getRandomColor();
-        };
-    </script>
+        groupWrapper.innerHTML = `
+          <div class="quartet-toolbar">
+            <div class="quartet-title">🎴 רביעייה: ${q.title}</div>
+            <div class="quartet-actions">
+              <button class="btn-action btn-edit" onclick="editQuartet(${qIndex})">✏️ ערוך</button>
+              <button class="btn-action btn-delete" onclick="deleteQuartet(${qIndex})">🗑️ מחק</button>
+            </div>
+          </div>
+          <div class="cards-grid">${cardsHTML}</div>
+        `;
 
+        printArea.appendChild(groupWrapper);
+      });
+    }
+
+    window.onload = function () {
+      document.getElementById('themeColor').value = getRandomColor();
+    };
+  </script>
 </body>
 </html>

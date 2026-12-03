@@ -2,12 +2,21 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>מחולל פאזלים מותאם אישית 🧩</title>
+  <title>מחולל פאזלים מותאם אישית 🧩✂️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --primary: #4a90e2;
-      --bg: #f5f7fa;
-      --main-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --primary: #3498db;
+      --primary-dark: #217dbb;
+      --paper-cream: #fbfaff;
+      --paper-sky: #d6ecff;
+      --paper-coral: #ffd6cc;
+      --paper-lilac: #ece2ff;
+      --main-font: 'Rubik', 'Assistant', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --paper-shadow: 0 12px 28px rgba(52, 152, 219, 0.12), 0 4px 10px rgba(0, 0, 0, 0.06);
     }
 
     * {
@@ -16,100 +25,182 @@
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--paper-cream);
+      background-image: radial-gradient(rgba(52, 152, 219, 0.07) 1.5px, transparent 0);
+      background-size: 24px 24px;
       margin: 0;
-      padding: 20px;
-      color: #333;
+      padding: 25px 20px 60px;
+      color: #2d3436;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* שכבות מגזרות נייר ברקע מותאמות לפאזל צורות */
+    .paper-layer {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.08));
+    }
+
+    .paper-1 {
+      top: -70px;
+      left: -65px;
+      width: 330px;
+      height: 330px;
+      background: var(--paper-sky);
+      border-radius: 50% 50% 38% 62% / 44% 58% 42% 56%;
+      animation: floatPuzzle 10s ease-in-out infinite;
+    }
+
+    .paper-2 {
+      top: 38%;
+      right: -85px;
+      width: 280px;
+      height: 280px;
+      background: var(--paper-coral);
+      border-radius: 62% 38% 44% 56% / 52% 46% 54% 48%;
+      animation: floatPuzzle 12s ease-in-out infinite reverse;
+    }
+
+    .paper-3 {
+      bottom: -80px;
+      left: 12%;
+      width: 360px;
+      height: 240px;
+      background: var(--paper-lilac);
+      border-radius: 54% 46% 32% 68% / 60% 38% 62% 40%;
+      animation: floatPuzzle 9s ease-in-out infinite;
+    }
+
+    @keyframes floatPuzzle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-13px) rotate(3deg); }
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     h1 {
       text-align: center;
-      color: #2c3e50;
+      color: #1f618d;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      font-weight: 900;
+      margin: 0 auto 24px;
+      background: #ffffff;
+      display: table;
+      padding: 12px 34px;
+      border-radius: 26px;
+      box-shadow: var(--paper-shadow);
+      border: 3px dashed #74b9ff;
+      transform: rotate(0.7deg);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+      to { opacity: 1; transform: scale(1) rotate(0.7deg); }
     }
 
     .creator-card {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 26px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--paper-shadow);
       margin-bottom: 30px;
     }
 
     .form-row {
       display: flex;
-      gap: 15px;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 15px;
+      margin-bottom: 18px;
     }
 
     .form-group {
       flex: 1;
-      min-width: 200px;
+      min-width: 195px;
     }
 
     label {
       display: block;
-      font-weight: bold;
-      margin-bottom: 5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #2d3436;
     }
 
     input[type="number"], input[type="color"], select, input[type="range"] {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
+      padding: 11px 12px;
+      border: 2px solid #dfe6e9;
+      border-radius: 12px;
       font-size: 15px;
-      background: white;
+      background: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    select:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.14);
     }
 
     input[type="color"] {
-      height: 45px;
+      height: 46px;
       cursor: pointer;
-      padding: 2px;
+      padding: 3px;
     }
 
     .upload-box {
-      border: 2px dashed #bbb;
-      padding: 20px;
+      border: 3px dashed var(--primary);
+      padding: 26px;
       text-align: center;
-      border-radius: 8px;
-      background: #fafafa;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f2f9ff 0%, #e8f4ff 100%);
       cursor: pointer;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      font-weight: 800;
+      font-size: 16px;
+      color: #1f618d;
+      box-shadow: 0 6px 14px rgba(52, 152, 219, 0.08);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .upload-box:hover {
-      border-color: var(--primary);
+      background: #dceeff;
+      transform: translateY(-3px) scale(1.01);
     }
 
     .editor-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 20px 0;
+      margin: 24px 0;
     }
 
     .preview-stage {
       width: 350px;
       height: 350px;
       position: relative;
-      border: 2px dashed #ccc;
-      background: #eef2f5;
+      border: 3px dashed #74b9ff;
+      border-radius: 20px;
+      background: #f4f8fb;
       overflow: hidden;
       cursor: grab;
       user-select: none;
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.06), 0 10px 24px rgba(0,0,0,0.08);
     }
 
     .preview-stage:active {
       cursor: grabbing;
     }
 
-    /* קונטיינר הצורה המסננת */
     .shape-container {
       position: absolute;
       top: 50%;
@@ -146,11 +237,10 @@
       pointer-events: none;
     }
 
-    /* ידיות שינוי גודל בצדדים */
     .resize-handle {
       position: absolute;
       background: #ffffff;
-      border: 2px solid var(--primary);
+      border: 2.5px solid var(--primary);
       color: var(--primary);
       font-weight: bold;
       display: flex;
@@ -158,50 +248,76 @@
       justify-content: center;
       font-size: 12px;
       border-radius: 50%;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       z-index: 100;
       user-select: none;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
       pointer-events: auto;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .handle-n { top: -13px; left: calc(50% - 13px); cursor: ns-resize; }
-    .handle-s { bottom: -13px; left: calc(50% - 13px); cursor: ns-resize; }
-    .handle-e { right: -13px; top: calc(50% - 13px); cursor: ew-resize; }
-    .handle-w { left: -13px; top: calc(50% - 13px); cursor: ew-resize; }
+    .resize-handle:hover {
+      transform: scale(1.2);
+    }
+
+    .handle-n { top: -14px; left: calc(50% - 14px); cursor: ns-resize; }
+    .handle-s { bottom: -14px; left: calc(50% - 14px); cursor: ns-resize; }
+    .handle-e { right: -14px; top: calc(50% - 14px); cursor: ew-resize; }
+    .handle-w { left: -14px; top: calc(50% - 14px); cursor: ew-resize; }
 
     .btn {
-      background: #27ae60;
+      background: linear-gradient(180deg, #2ecc71 0%, #27ae60 100%);
       color: white;
       border: none;
-      padding: 12px 24px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 6px;
+      padding: 14px 24px;
+      font-size: 16.5px;
+      font-weight: 800;
+      border-radius: 16px;
       cursor: pointer;
       width: 100%;
-      transition: background 0.2s;
+      box-shadow: 0 6px 0 #1e8449, 0 10px 20px rgba(39, 174, 96, 0.25);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .btn:hover {
-      background: #219150;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #1e8449, 0 14px 24px rgba(39, 174, 96, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #1e8449;
     }
 
     .btn-print {
-      background: #2980b9;
-      margin-top: 15px;
+      background: linear-gradient(180deg, #4aa3df 0%, #2980b9 100%);
+      box-shadow: 0 6px 0 #1f618d, 0 10px 20px rgba(41, 128, 185, 0.25);
+      margin-top: 16px;
+    }
+
+    .btn-print:hover {
+      box-shadow: 0 8px 0 #1f618d, 0 14px 24px rgba(41, 128, 185, 0.3);
     }
 
     .puzzle-result-card {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      margin-top: 25px;
+      background: #ffffff;
+      padding: 26px;
+      border-radius: 26px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--paper-shadow);
+      margin-top: 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .puzzle-result-card h3 {
+      margin-top: 0;
+      color: #1f618d;
+      font-size: 1.4rem;
+      font-weight: 800;
     }
 
     .saved-puzzle-container {
@@ -209,46 +325,91 @@
       height: 350px;
       position: relative;
       background: white;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .home-nav-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      border: 2px solid #e2e8f0;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .home-nav-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+      background-color: #f8fafc;
+      color: var(--primary);
+    }
+
+    .home-nav-btn .icon {
+      font-size: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .home-nav-btn:hover .icon {
+      transform: rotate(-10deg) scale(1.1);
     }
 
     @media print {
-      .no-print { display: none !important; }
+      .no-print, .paper-layer, .home-nav-btn { display: none !important; }
       body { background: white; padding: 0; }
-      .puzzle-result-card { box-shadow: none; padding: 0; }
+      .puzzle-result-card { box-shadow: none; padding: 0; border: none; }
     }
   </style>
 </head>
 <body>
+  <div class="paper-layer paper-1"></div>
+  <div class="paper-layer paper-2"></div>
+  <div class="paper-layer paper-3"></div>
+
+  <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
+    <span class="icon">🏠</span>
+    <span>למשחקים אחרים</span>
+  </a>
 
   <div class="container">
     <div class="no-print">
-      <h1>יוצר הפאזלים האישי 🧩</h1>
+      <h1>🧩 יוצר הפאזלים האישי ✂️</h1>
 
       <div class="creator-card">
-        <!-- 1. העלאת תמונה -->
         <div class="upload-box" onclick="document.getElementById('imageLoader').click()">
           <span id="uploadText">📷 לחץ כאן להעלאת תמונה אחת לפאזל</span>
           <input type="file" id="imageLoader" accept="image/*" style="display:none" onchange="loadImage(event)">
         </div>
 
-        <!-- 2. הגדרות צורה ומסגרת חיצונית -->
         <div class="form-row">
           <div class="form-group">
-            <label for="shapeSelect">בחירת צורת הפאזל:</label>
+            <label for="shapeSelect">🔷 בחירת צורת הפאזל:</label>
             <select id="shapeSelect" onchange="updatePuzzleDisplay()">
-              <option value="circle">1. עיגול</option>
-              <option value="square">2. ריבוע</option>
+              <option value="circle">1. עיגול ⚪</option>
+              <option value="square">2. ריבוע ⬜</option>
               <option value="heart">3. לב ❤️</option>
               <option value="cloud">4. ענן ☁️</option>
               <option value="arrow">5. חץ ➔</option>
               <option value="star">6. כוכב ⭐</option>
               <option value="shield">7. מגן 🛡️</option>
               <option value="diamond">8. יהלום 💎</option>
-              <option value="hexagon">9. משושה</option>
+              <option value="hexagon">9. משושה ⬡</option>
               <option value="octagon">10. מתומן</option>
-              <option value="egg">11. ביצה / אליפסה</option>
-              <option value="triangle">12. משולש</option>
+              <option value="egg">11. ביצה / אליפסה 🥚</option>
+              <option value="triangle">12. משולש 🔺</option>
               <option value="drop">13. טיפה 💧</option>
               <option value="flower">14. פרח 🌸</option>
               <option value="badge">15. תג / מדליה 🏅</option>
@@ -261,20 +422,19 @@
           </div>
 
           <div class="form-group">
-            <label for="borderColor">צבע מסגרת חיצונית:</label>
+            <label for="borderColor">🖍️ צבע מסגרת חיצונית:</label>
             <input type="color" id="borderColor" value="#2c3e50" onchange="updatePuzzleDisplay()">
           </div>
 
           <div class="form-group">
-            <label for="borderWidth">עובי מסגרת (px):</label>
+            <label for="borderWidth">📏 עובי מסגרת (px):</label>
             <input type="number" id="borderWidth" value="3" min="0" max="15" step="0.1" onchange="updatePuzzleDisplay()">
           </div>
         </div>
 
-        <!-- 3. הגדרות חלוקה וקווי חיתוך -->
         <div class="form-row">
           <div class="form-group">
-            <label for="gridPieces">כמות חלקים:</label>
+            <label for="gridPieces">🧩 כמות חלקים:</label>
             <select id="gridPieces" onchange="updatePuzzleDisplay()">
               <option value="2">2 חלקים (1x2)</option>
               <option value="4" selected>4 חלקים (2x2)</option>
@@ -286,7 +446,7 @@
           </div>
 
           <div class="form-group">
-            <label for="cutStyle">סגנון קו החיתוך:</label>
+            <label for="cutStyle">✂️ סגנון קו החיתוך:</label>
             <select id="cutStyle" onchange="updatePuzzleDisplay()">
               <option value="puzzle">פאזל קלאסי</option>
               <option value="straight">קו ישר</option>
@@ -296,48 +456,40 @@
           </div>
 
           <div class="form-group">
-            <label for="cutColor">צבע קו החיתוך:</label>
+            <label for="cutColor">🎨 צבע קו החיתוך:</label>
             <input type="color" id="cutColor" value="#000000" onchange="updatePuzzleDisplay()">
           </div>
 
           <div class="form-group">
-            <label for="cutWidth">עובי קו חיתוך (px):</label>
+            <label for="cutWidth">📐 עובי קו חיתוך (px):</label>
             <input type="number" id="cutWidth" value="1.5" min="0" max="10" step="0.1" onchange="updatePuzzleDisplay()">
           </div>
         </div>
 
-        <!-- 4. כלי הזזה וזום -->
         <div class="form-row" id="controlsRow" style="display:none;">
           <div class="form-group">
-            <label>גודל תמונה (Zoom):</label>
-            <!-- סרגל זום מורחב שמאפשר להקטין הרבה יותר (מ-0.05) -->
+            <label>🔍 גודל תמונה (Zoom):</label>
             <input type="range" id="zoomRange" min="0.05" max="3" step="0.01" value="1" oninput="onZoomChange()">
           </div>
           <div class="form-group" style="align-self: flex-end;">
-            <small style="color:#666;">💡 גלילת העכבר / גרירה מזיזה את התמונה. החצים מקטינים ומגדילים את המסגרת.</small>
+            <small style="color:#636e72; font-weight:600;">💡 גרירה מזיזה את התמונה. החצים מסביב מקטינים ומגדילים את צורת המסגרת.</small>
           </div>
         </div>
 
-        <!-- אזור העריכה והתצוגה -->
         <div class="editor-wrapper" id="editorArea" style="display:none;">
           <div class="preview-stage" id="stage" onmousedown="startDrag(event)" onmousemove="drag(event)" onmouseup="endDrag()" onmouseleave="endDrag()" ontouchstart="startDrag(event)" ontouchmove="drag(event)" ontouchend="endDrag()">
-            
             <div class="shape-container" id="shapeContainer">
-              <!-- חיתוך התמונה לפי הצורה -->
               <div class="image-clipper" id="imageClipper">
                 <img id="movableImg" class="movable-image" src="" alt="תמונה">
               </div>
 
-              <!-- קווי החיתוך והמסגרת מעל התמונה -->
               <svg id="svgOverlay" class="shape-overlay" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
 
-              <!-- חצי הגדלה והקטנה (Resize) -->
               <div class="resize-handle handle-n" onmousedown="startResize(event, 'n')" ontouchstart="startResize(event, 'n')">▲</div>
               <div class="resize-handle handle-s" onmousedown="startResize(event, 's')" ontouchstart="startResize(event, 's')">▼</div>
               <div class="resize-handle handle-e" onmousedown="startResize(event, 'e')" ontouchstart="startResize(event, 'e')">►</div>
               <div class="resize-handle handle-w" onmousedown="startResize(event, 'w')" ontouchstart="startResize(event, 'w')">◄</div>
             </div>
-
           </div>
         </div>
 
@@ -345,11 +497,9 @@
       </div>
     </div>
 
-    <!-- אזור הצגת הפאזל השמור -->
     <div id="outputArea"></div>
   </div>
 
-  <!-- SVG נסתר ליצירת Clip-Path דינמי עבור החיתוך -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <clipPath id="mainClipPath" clipPathUnits="objectBoundingBox">
@@ -405,7 +555,7 @@
           document.getElementById('uploadText').innerText = "✓ תמונה הועלתה בהצלחה! לחץ להחלפה";
           document.getElementById('editorArea').style.display = 'flex';
           document.getElementById('controlsRow').style.display = 'flex';
-          
+
           imgState = { x: 0, y: 0, scale: 1 };
           shapeScale = { w: 100, h: 100 };
           document.getElementById('zoomRange').value = 1;
@@ -417,7 +567,6 @@
       reader.readAsDataURL(file);
     }
 
-    // גרירת תמונה
     function startDrag(e) {
       if (!imgLoaded || isResizing) return;
       isDragging = true;
@@ -445,7 +594,6 @@
       isResizing = false;
     }
 
-    // הגדלה/הקטנה באמצעות החצים
     function startResize(e, dir) {
       e.stopPropagation();
       e.preventDefault();
@@ -465,7 +613,7 @@
       if (!isResizing) return;
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      
+
       const deltaX = (clientX - resizeStart.x) / 3.5;
       const deltaY = (clientY - resizeStart.y) / 3.5;
 
@@ -501,7 +649,6 @@
       img.style.transform = `translate(${imgState.x}px, ${imgState.y}px) scale(${imgState.scale})`;
     }
 
-    // יצירת מפתח נתיבי החיתוך בפאזל (קלאסי / ישר / גלי / זיגזג)
     function generateGridPaths(pieces, style) {
       let paths = [];
       let rows = 2, cols = 2;
@@ -513,7 +660,6 @@
       else if (pieces == 12) { rows = 3; cols = 4; }
       else if (pieces == 16) { rows = 4; cols = 4; }
 
-      // אנכי
       for (let c = 1; c < cols; c++) {
         let x = (100 / cols) * c;
         for (let r = 0; r < rows; r++) {
@@ -523,7 +669,7 @@
           paths.push(createDividerSegment(x, y1, x, y2, style, true, flip));
         }
       }
-      // אופקי
+
       for (let r = 1; r < rows; r++) {
         let y = (100 / rows) * r;
         for (let c = 0; c < cols; c++) {
@@ -549,8 +695,7 @@
         return isVertical
           ? `M ${x1} ${y1} L ${x1 - offset} ${(y1*2+y2)/3} L ${x1 + offset} ${(y1+y2*2)/3} L ${x2} ${y2}`
           : `M ${x1} ${y1} L ${(x1*2+x2)/3} ${y1 - offset} L ${(x1+x2*2)/3} ${y1 + offset} L ${x2} ${y2}`;
-      } else { 
-        // פאזל קלאסי תקני (זכר/נקבה)
+      } else {
         if (isVertical) {
           let len = y2 - y1;
           let p1 = y1 + len * 0.38;
@@ -571,33 +716,27 @@
       const shapeKey = document.getElementById('shapeSelect').value;
       const borderColor = document.getElementById('borderColor').value;
       const borderWidth = parseFloat(document.getElementById('borderWidth').value) || 0;
-      
+
       const cutColor = document.getElementById('cutColor').value;
       const cutWidth = parseFloat(document.getElementById('cutWidth').value) || 0;
-      
+
       const pieces = document.getElementById('gridPieces').value;
       const cutStyle = document.getElementById('cutStyle').value;
 
       const shapePathD = SHAPES_PATH[shapeKey] || SHAPES_PATH.circle;
       const gridPathD = generateGridPaths(pieces, cutStyle);
 
-      // עדכון ClipPath לתמונה (ממיר נתיב מ-0..100 ל-0..1 עבור CSS clip-path)
       const normalizedPath = scalePathToUnit(shapePathD);
       document.getElementById('clipPathData').setAttribute('d', normalizedPath);
       document.getElementById('imageClipper').style.clipPath = 'url(#mainClipPath)';
 
-      // עדכון שכבת ה-SVG מעל התמונה
       const svg = document.getElementById('svgOverlay');
       svg.innerHTML = `
-        <!-- קווי חיתוך פנימיים -->
         <path d="${gridPathD}" fill="none" stroke="${cutColor}" stroke-width="${cutWidth}" vector-effect="non-scaling-stroke" />
-
-        <!-- מסגרת בצורה שנבחרה -->
         <path d="${shapePathD}" fill="none" stroke="${borderColor}" stroke-width="${borderWidth}" vector-effect="non-scaling-stroke" />
       `;
     }
 
-    // המרת ערכי SVG של 0..100 לטווח יחסי 0..1 עבור clipPath
     function scalePathToUnit(d) {
       return d.replace(/(-?\d+\.?\d*)/g, function(match) {
         let val = parseFloat(match);
@@ -613,8 +752,6 @@
 
       const container = document.getElementById('shapeContainer');
       const clone = container.cloneNode(true);
-      
-      // הסרת ידיות Resize מהתוצאה הסופית
       const handles = clone.querySelectorAll('.resize-handle');
       handles.forEach(h => h.remove());
 

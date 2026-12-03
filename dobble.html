@@ -2,10 +2,10 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>יוצר משחק דאבל אישי</title>
+  <title>יוצר משחק דאבל אישי 🎯✂️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
@@ -14,10 +14,14 @@
       --primary-hover: #5b4bc4;
       --secondary: #00b894;
       --danger: #d63031;
-      --bg: #f8f9fe;
+      --paper-cream: #fcfaff;
+      --paper-lavender: #e8e2ff;
+      --paper-yellow: #fff3b0;
+      --paper-peach: #ffd8be;
       --card-bg: #ffffff;
       --text: #2d3436;
-      --main-font: 'Assistant', system-ui, -apple-system, sans-serif;
+      --main-font: 'Rubik', 'Assistant', system-ui, -apple-system, sans-serif;
+      --paper-shadow: 0 12px 28px rgba(108, 92, 231, 0.12), 0 4px 10px rgba(0, 0, 0, 0.06);
     }
 
     * {
@@ -26,28 +30,92 @@
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--paper-cream);
+      background-image: radial-gradient(rgba(108, 92, 231, 0.07) 1.5px, transparent 0);
+      background-size: 24px 24px;
       margin: 0;
-      padding: 30px 20px;
+      padding: 30px 20px 60px;
       color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* שכבות מגזרות נייר אנרגטיות ברקע */
+    .paper-layer {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.08));
+    }
+
+    .paper-1 {
+      top: -65px;
+      right: -65px;
+      width: 330px;
+      height: 330px;
+      background: var(--paper-lavender);
+      border-radius: 50% 50% 35% 65% / 45% 60% 40% 55%;
+      animation: floatPaper 9s ease-in-out infinite;
+    }
+
+    .paper-2 {
+      top: 40%;
+      left: -85px;
+      width: 280px;
+      height: 280px;
+      background: var(--paper-yellow);
+      border-radius: 64% 36% 42% 58% / 52% 48% 52% 48%;
+      animation: floatPaper 11s ease-in-out infinite reverse;
+    }
+
+    .paper-3 {
+      bottom: -80px;
+      right: 14%;
+      width: 350px;
+      height: 240px;
+      background: var(--paper-peach);
+      border-radius: 40% 60% 70% 30% / 55% 40% 60% 45%;
+      animation: floatPaper 10s ease-in-out infinite;
+    }
+
+    @keyframes floatPaper {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
     }
 
     .container {
       max-width: 1200px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     h1 {
       text-align: center;
-      color: #2d3436;
-      margin-bottom: 25px;
-      font-weight: 700;
+      color: #4834d4;
+      margin: 0 auto 28px;
+      font-weight: 900;
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      background: #ffffff;
+      display: table;
+      padding: 14px 36px;
+      border-radius: 28px;
+      box-shadow: var(--paper-shadow);
+      border: 3px dashed #a29bfe;
+      transform: rotate(0.8deg);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+      to { opacity: 1; transform: scale(1) rotate(0.8deg); }
     }
 
     .app-layout {
       display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 25px;
+      grid-template-columns: 1fr 330px;
+      gap: 26px;
       margin-bottom: 30px;
     }
 
@@ -59,64 +127,79 @@
 
     .creator-card {
       background: var(--card-bg);
-      padding: 25px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(108, 92, 231, 0.08);
+      padding: 28px;
+      border-radius: 26px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--paper-shadow);
     }
 
-    /* Math Explanation Side Panel */
+    /* פאנל מתמטיקה בסגנון גזיר נייר צדדי */
     .math-panel {
       background: #ffffff;
-      padding: 22px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      padding: 24px;
+      border-radius: 24px;
+      border: 3px dashed #ffeaa7;
+      box-shadow: var(--paper-shadow);
       height: fit-content;
+      transform: rotate(-0.6deg);
+      transition: transform 0.3s ease;
+    }
+
+    .math-panel:hover {
+      transform: rotate(0deg);
     }
 
     .math-panel h3 {
       margin-top: 0;
       color: var(--primary);
-      font-size: 18px;
+      font-size: 19px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .math-panel p {
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.6;
       color: #636e72;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     .math-table {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
+      border-collapse: separate;
+      border-spacing: 0 6px;
+      font-size: 13.5px;
       margin-top: 10px;
     }
 
     .math-table th, .math-table td {
-      padding: 8px 10px;
+      padding: 9px 10px;
       text-align: center;
-      border-bottom: 1px solid #edf2f7;
     }
 
     .math-table th {
       background: #f3f0ff;
       color: var(--primary);
-      font-weight: 700;
+      font-weight: 800;
+      border-radius: 10px;
     }
 
-    .math-table tr:hover {
-      background: #fafbfc;
+    .math-table tbody tr {
+      background: #faf9ff;
+      transition: transform 0.2s ease;
+    }
+
+    .math-table tbody tr:hover {
+      background: #f3f0ff;
+      transform: scale(1.02);
     }
 
     .settings-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
       margin-bottom: 20px;
     }
 
@@ -126,51 +209,78 @@
     }
 
     label {
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 6px;
       font-size: 14px;
-      color: #636e72;
+      color: #2d3436;
     }
 
     input[type="text"], input[type="number"], input[type="color"], select {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #dfe6e9;
-      border-radius: 8px;
+      padding: 11px 12px;
+      border: 2px solid #dfe6e9;
+      border-radius: 12px;
       font-size: 14px;
       background: white;
+      transition: all 0.2s ease;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.12);
     }
 
     input[type="color"] {
-      height: 42px;
+      height: 46px;
       cursor: pointer;
-      padding: 2px;
+      padding: 3px;
+    }
+
+    .bg-upload-container {
+      margin-top: 10px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      background: #fffbeb;
+      border-radius: 16px;
+      border: 2px dashed #fdcb6e;
+      box-shadow: 0 4px 10px rgba(253, 203, 110, 0.15);
+    }
+
+    .bg-warning {
+      font-size: 12px;
+      color: #856404;
+      margin-top: 6px;
+      display: block;
+      font-weight: 600;
     }
 
     .bulk-drop-zone {
-      border: 2px dashed var(--primary);
-      background: #f3f0ff;
-      border-radius: 12px;
-      padding: 22px;
+      border: 3px dashed var(--primary);
+      background: linear-gradient(135deg, #f3f0ff 0%, #ede7f6 100%);
+      border-radius: 20px;
+      padding: 24px;
       text-align: center;
       cursor: pointer;
-      margin-bottom: 15px;
-      transition: background 0.2s, border-color 0.2s;
+      margin-bottom: 18px;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 14px rgba(108, 92, 231, 0.08);
     }
 
-    .bulk-drop-zone.dragover {
+    .bulk-drop-zone:hover, .bulk-drop-zone.dragover {
       background: #e4dcff;
+      transform: translateY(-3px) scale(1.01);
     }
 
     .bulk-drop-zone p {
-      margin: 0 0 4px 0;
-      font-weight: 700;
+      margin: 0 0 5px 0;
+      font-weight: 800;
       color: var(--primary);
-      font-size: 15px;
+      font-size: 16px;
     }
 
     .bulk-drop-zone span {
-      font-size: 12.5px;
+      font-size: 13px;
       color: #636e72;
     }
 
@@ -184,20 +294,23 @@
 
     .images-counter {
       font-size: 13.5px;
-      font-weight: 600;
-      color: #636e72;
+      font-weight: 800;
+      color: var(--primary);
+      background: #f3f0ff;
+      padding: 4px 12px;
+      border-radius: 20px;
     }
 
     .images-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
-      max-height: 220px;
+      gap: 12px;
+      max-height: 230px;
       overflow-y: auto;
-      padding: 6px;
-      margin-bottom: 20px;
-      border: 1px solid #edf2f7;
-      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 22px;
+      border: 2px dashed #dfe6e9;
+      border-radius: 16px;
       background: #fafbfc;
     }
 
@@ -205,23 +318,30 @@
       display: flex;
       align-items: center;
       background: white;
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 7px 10px;
+      border-radius: 12px;
       border: 1px solid #e2e8f0;
       gap: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease;
+    }
+
+    .image-item:hover {
+      transform: translateY(-2px);
     }
 
     .image-item-preview {
-      width: 35px;
-      height: 35px;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 8px;
       background: #f1f2f6;
       flex-shrink: 0;
     }
 
     .image-item-name {
       font-size: 12.5px;
+      font-weight: 600;
       color: #2d3436;
       white-space: nowrap;
       overflow: hidden;
@@ -236,45 +356,68 @@
       cursor: pointer;
       font-size: 15px;
       padding: 2px;
+      transition: transform 0.2s;
+    }
+
+    .btn-remove-img:hover {
+      transform: scale(1.2);
     }
 
     .actions-bar {
       display: flex;
-      gap: 12px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .btn {
-      background: var(--primary);
+      background: linear-gradient(180deg, #7c6cf0 0%, #6c5ce7 100%);
       color: white;
       border: none;
-      padding: 12px 20px;
-      font-size: 15px;
-      font-weight: 700;
-      border-radius: 10px;
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 16px;
       cursor: pointer;
       flex: 1;
-      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 6px 0 #4834d4, 0 10px 20px rgba(108, 92, 231, 0.25);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .btn:hover { background: var(--primary-hover); }
-    .btn:active { transform: scale(0.99); }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #4834d4, 0 14px 24px rgba(108, 92, 231, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #4834d4;
+    }
 
     .btn-reset {
-      background: #a4b0be;
-      flex: 0 0 130px;
+      background: linear-gradient(180deg, #b2bec3 0%, #95a5a6 100%);
+      box-shadow: 0 6px 0 #7f8c8d, 0 10px 18px rgba(0,0,0,0.1);
+      flex: 0 0 145px;
     }
-    .btn-reset:hover { background: #747d8c; }
+
+    .btn-reset:hover {
+      box-shadow: 0 8px 0 #7f8c8d, 0 12px 22px rgba(0,0,0,0.15);
+    }
 
     .btn-print {
-      background: var(--secondary);
-      margin-bottom: 20px;
+      background: linear-gradient(180deg, #1dd1a1 0%, #00b894 100%);
+      box-shadow: 0 6px 0 #00896f, 0 10px 20px rgba(0, 184, 148, 0.25);
+      margin-bottom: 24px;
+      width: 100%;
     }
-    .btn-print:hover { background: #00a383; }
+
+    .btn-print:hover {
+      box-shadow: 0 8px 0 #00896f, 0 14px 24px rgba(0, 184, 148, 0.3);
+    }
 
     /* Toast Notification */
     .toast-container {
       position: fixed;
-      top: 20px;
+      top: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2000;
@@ -287,14 +430,14 @@
     .toast {
       background: #2d3436;
       color: white;
-      padding: 10px 20px;
-      border-radius: 30px;
+      padding: 11px 22px;
+      border-radius: 26px;
       font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
       opacity: 0;
       transform: translateY(-20px);
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       pointer-events: auto;
     }
 
@@ -306,22 +449,20 @@
     .loader-overlay {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(255, 255, 255, 0.88);
+      inset: 0;
+      background: rgba(252, 250, 255, 0.92);
       z-index: 1000;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      backdrop-filter: blur(4px);
     }
 
     .spinner {
-      width: 50px;
-      height: 50px;
-      border: 5px solid #e4dcff;
-      border-top: 5px solid var(--primary);
+      width: 56px;
+      height: 56px;
+      border: 6px solid #e4dcff;
+      border-top: 6px solid var(--primary);
       border-radius: 50%;
       animation: spin 0.9s linear infinite;
     }
@@ -332,29 +473,30 @@
     }
 
     .loader-text {
-      margin-top: 15px;
-      font-size: 16px;
-      font-weight: 700;
+      margin-top: 16px;
+      font-size: 17px;
+      font-weight: 800;
       color: var(--primary);
     }
 
     .info-summary {
-      background: #eef9f6;
-      border: 1px solid #c8f2e6;
-      padding: 14px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      font-weight: 600;
+      background: #e6fff9;
+      border: 2px dashed #00b894;
+      padding: 15px 20px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      font-weight: 700;
       color: #006b54;
       text-align: center;
       display: none;
+      box-shadow: 0 6px 15px rgba(0, 184, 148, 0.1);
     }
 
     /* Cards Grid */
     .deck-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 24px;
       justify-content: center;
       margin-top: 20px;
     }
@@ -364,15 +506,21 @@
       border: 3px solid #333;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
       page-break-inside: avoid;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
+    .dobble-card:hover {
+      transform: scale(1.04) rotate(1deg);
+      z-index: 5;
+    }
+
     .shape-circle { width: 8.5cm; height: 8.5cm; border-radius: 50%; }
-    .shape-square { width: 8.5cm; height: 8.5cm; border-radius: 16px; }
-    .shape-rectangle { width: 6.5cm; height: 9.5cm; border-radius: 14px; }
+    .shape-square { width: 8.5cm; height: 8.5cm; border-radius: 18px; }
+    .shape-rectangle { width: 6.5cm; height: 9.5cm; border-radius: 16px; }
 
     .symbol-wrapper {
       position: absolute;
@@ -389,32 +537,8 @@
       background: transparent;
     }
 
-        .btn i {
-      margin-left: 8px;
-    }
-
-    .spin-on-hover:hover i {
-      animation: spin 2s linear infinite;
-    }
-
-    .always-spin i {
-      animation: spin 2s linear infinite;
-    }
-
-    .bg-upload-container {
-      margin-top: 10px;
-      padding: 10px;
-      background: #fff9db;
-      border-radius: 8px;
-      border: 1px solid #ffe066;
-    }
-
-    .bg-warning {
-      font-size: 11px;
-      color: #856404;
-      margin-top: 4px;
-      display: block;
-    }
+    .btn i { margin-left: 8px; }
+    .spin-on-hover:hover i { animation: spin 2s linear infinite; }
 
     /* Mask Styles */
     .mask-none { clip-path: none; border-radius: 0; }
@@ -425,8 +549,45 @@
     .mask-star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
     .mask-soft { -webkit-mask-image: radial-gradient(circle, black 40%, rgba(0,0,0,0) 95%); mask-image: radial-gradient(circle, black 40%, rgba(0,0,0,0) 95%); }
 
+    .home-nav-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      border: 2px solid #e2e8f0;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .home-nav-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+      background-color: #f8fafc;
+      color: var(--primary);
+    }
+
+    .home-nav-btn .icon {
+      font-size: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .home-nav-btn:hover .icon {
+      transform: rotate(-10deg) scale(1.1);
+    }
+
     @media print {
-      .no-print { display: none !important; }
+      .home-nav-btn, .paper-layer, .no-print { display: none !important; }
       body { background: white; padding: 0; }
       .container { max-width: 100%; }
       .deck-grid { gap: 15px; }
@@ -436,456 +597,408 @@
   </style>
 </head>
 <body>
-    <!-- כפתור חזרה לדף הבית - קוד עצמאי -->
-    <style>
-        .home-nav-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #ffffff;
-            color: #2c3e50;
-            text-decoration: none;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            padding: 10px 18px;
-            border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-            border: 1px solid #e2e8f0;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
+  <div class="paper-layer paper-1"></div>
+  <div class="paper-layer paper-2"></div>
+  <div class="paper-layer paper-3"></div>
 
-            .home-nav-btn:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-                background-color: #f8fafc;
-                color: #2b6cb0;
-            }
+  <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
+    <span class="icon">🏠</span>
+    <span>למשחקים אחרים</span>
+  </a>
 
-            .home-nav-btn .icon {
-                font-size: 18px;
-            }
+  <div class="toast-container" id="toastContainer"></div>
 
-        /* הסתרת הכפתור בזמן הדפסה */
-        @media print {
-            .home-nav-btn {
-                display: none !important;
-            }
-        }
-    </style>
+  <div class="container">
+    <div class="no-print">
+      <h1>🎯 דאבל! ⚡</h1>
 
-    <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
-        <span class="icon">🏠</span>
-        <span>למשחקים אחרים</span>
-    </a>
-
-    <div class="toast-container" id="toastContainer"></div>
-
-    <div class="container">
-        <div class="no-print">
-            <h1>🎯 דאבל!</h1>
-
-            <div class="app-layout">
-                <!-- Main Creator Card -->
-                <div class="creator-card">
-                    <div class="settings-grid">
-                        <div class="form-group">
-                            <label for="cardShape">צורת הקלף:</label>
-                            <select id="cardShape">
-                                <option value="shape-circle">עיגול (קלאסי)</option>
-                                <option value="shape-square">ריבוע</option>
-                                <option value="shape-rectangle">מלבן</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="cardBgColor">צבע הקלף (רקע):</label>
-                            <input type="color" id="cardBgColor" value="#ffffff">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="borderColor">צבע המסגרת:</label>
-                            <input type="color" id="borderColor" value="#2d3436">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="maskStyle">מסיכה / חיתוך לאיורים:</label>
-                            <select id="maskStyle">
-                                <option value="mask-none">ללא חיתוך (מומלץ לתמונות ללא רקע בסיומת PNG)</option>
-                                <option value="mask-circle">עיגול</option>
-                                <option value="mask-rounded">פינות מעוגלות</option>
-                                <option value="mask-hexagon">משושה</option>
-                                <option value="mask-diamond">מעוין</option>
-                                <option value="mask-star">כוכב</option>
-                                <option value="mask-soft">גבולות רכים</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="bg-upload-container">
-                        <label for="bgFileInput">🖼️ העלאת רקע לקלפים (אופציונלי):</label>
-                        <input type="file" id="bgFileInput" accept="image/*">
-                        <span class="bg-warning">💡 המלצה: לא כדאי לבחור רקע מקושקש מדי כדי שהאיורים יישארו בולטים.</span>
-                    </div>
-
-                    <div class="bulk-drop-zone spin-on-hover" id="bulkDropZone" onclick="document.getElementById('bulkFileInput').click()">
-                        <p><i class="fas fa-cloud-upload-alt"></i> לחצו כאן או גררו תמונות להוספה</p>
-                        <span>ניתן להעלות תמונות בודדות או בבת אחת</span>
-                        <input type="file" id="bulkFileInput" accept="image/*" multiple style="display: none;">
-                    </div>
-
-                    <div class="images-list-header">
-                        <label>רשימת התמונות שהועלו:</label>
-                        <div class="images-counter" id="imagesCounter">0 תמונות</div>
-                    </div>
-
-                    <div class="images-grid" id="imagesGrid"></div>
-
-                    <div class="actions-bar">
-                        <button class="btn spin-on-hover" onclick="processAndGenerate()"><i class="fas fa-cog"></i> צור קלפי דאבל</button>
-                        <button class="btn btn-reset" onclick="resetGame()">🔄 משחק חדש</button>
-                    </div>
-                </div>
-
-                <!-- Math Explanation Panel -->
-                <div class="math-panel">
-                    <h3>📐 איך עובדת המתמטיקה?</h3>
-                    <p>משחק דאבל מבוסס על מבנה גאומטרי שנקרא <strong>מישור פרויקטיבי סופי</strong> בסדר $n$. הנוסחה מבטיחה שבדיוק איור אחד יהיה משותף בין כל שני קלפים!</p>
-
-                    <table class="math-table">
-                        <thead>
-                            <tr>
-                                <th>תמונות במאגר</th>
-                                <th>איורים בקלף</th>
-                                <th>סה"כ קלפים</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>7</strong></td>
-                                <td>3</td>
-                                <td>7</td>
-                            </tr>
-                            <tr>
-                                <td><strong>13</strong></td>
-                                <td>4</td>
-                                <td>13</td>
-                            </tr>
-                            <tr>
-                                <td><strong>31</strong></td>
-                                <td>6</td>
-                                <td>31</td>
-                            </tr>
-                            <tr>
-                                <td><strong>57</strong></td>
-                                <td>8</td>
-                                <td>57 (55 מודפסים)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+      <div class="app-layout">
+        <div class="creator-card">
+          <div class="settings-grid">
+            <div class="form-group">
+              <label for="cardShape">🔵 צורת הקלף:</label>
+              <select id="cardShape">
+                <option value="shape-circle">עיגול (קלאסי)</option>
+                <option value="shape-square">ריבוע</option>
+                <option value="shape-rectangle">מלבן</option>
+              </select>
             </div>
 
-            <button class="btn btn-print spin-on-hover" onclick="window.print()"><i class="fas fa-file-pdf"></i> הדפס / שמור כ-PDF</button>
+            <div class="form-group">
+              <label for="cardBgColor">🎨 צבע הקלף (רקע):</label>
+              <input type="color" id="cardBgColor" value="#ffffff">
+            </div>
+
+            <div class="form-group">
+              <label for="borderColor">🖍️ צבע המסגרת:</label>
+              <input type="color" id="borderColor" value="#2d3436">
+            </div>
+
+            <div class="form-group">
+              <label for="maskStyle">✂️ מסיכה / חיתוך לאיורים:</label>
+              <select id="maskStyle">
+                <option value="mask-none">ללא חיתוך (מומלץ לתמונות ללא רקע PNG)</option>
+                <option value="mask-circle">עיגול</option>
+                <option value="mask-rounded">פינות מעוגלות</option>
+                <option value="mask-hexagon">משושה</option>
+                <option value="mask-diamond">מעוין</option>
+                <option value="mask-star">כוכב</option>
+                <option value="mask-soft">גבולות רכים</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-upload-container">
+            <label for="bgFileInput">🖼️ העלאת רקע לקלפים (אופציונלי):</label>
+            <input type="file" id="bgFileInput" accept="image/*">
+            <span class="bg-warning">💡 המלצה: כדאי לבחור רקע רגוע ועדין כדי שהאיורים יישארו בולטים וקלים לזיהוי.</span>
+          </div>
+
+          <div class="bulk-drop-zone spin-on-hover" id="bulkDropZone" onclick="document.getElementById('bulkFileInput').click()">
+            <p><i class="fas fa-cloud-upload-alt"></i> לחצו כאן או גררו תמונות להוספה</p>
+            <span>ניתן להעלות תמונות בודדות או ערימה שלמה בבת אחת ✨</span>
+            <input type="file" id="bulkFileInput" accept="image/*" multiple style="display: none;">
+          </div>
+
+          <div class="images-list-header">
+            <label>📋 רשימת התמונות שהועלו:</label>
+            <div class="images-counter" id="imagesCounter">0 תמונות</div>
+          </div>
+
+          <div class="images-grid" id="imagesGrid"></div>
+
+          <div class="actions-bar">
+            <button class="btn spin-on-hover" onclick="processAndGenerate()"><i class="fas fa-cog"></i> צור קלפי דאבל ✨</button>
+            <button class="btn btn-reset" onclick="resetGame()">🔄 משחק חדש</button>
+          </div>
         </div>
 
-        <div class="info-summary" id="infoSummary"></div>
+        <div class="math-panel">
+          <h3>📐 איך עובד הקסם המתמטי?</h3>
+          <p>משחק דאבל מבוסס על מבנה גאומטרי שנקרא <strong>מישור פרויקטיבי סופי</strong> בסדר $n$. הנוסחה מבטיחה שבדיוק איור אחד יהיה משותף בין כל שני קלפים!</p>
 
-        <div id="deckArea" class="deck-grid"></div>
+          <table class="math-table">
+            <thead>
+              <tr>
+                <th>תמונות במאגר</th>
+                <th>איורים בקלף</th>
+                <th>סה"כ קלפים</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>7</strong></td>
+                <td>3</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td><strong>13</strong></td>
+                <td>4</td>
+                <td>13</td>
+              </tr>
+              <tr>
+                <td><strong>31</strong></td>
+                <td>6</td>
+                <td>31</td>
+              </tr>
+              <tr>
+                <td><strong>57</strong></td>
+                <td>8</td>
+                <td>57 (55 מודפסים)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <button class="btn btn-print spin-on-hover" onclick="window.print()"><i class="fas fa-file-pdf"></i> הדפס / שמור כ-PDF 🖨️</button>
     </div>
 
-    <!-- Loader Overlay -->
-    <div class="loader-overlay" id="loader">
-        <div class="spinner"></div>
-        <div class="loader-text" id="loaderText">מחשב צירופים ומייצר קלפים... 🎯</div>
-    </div>
+    <div class="info-summary" id="infoSummary"></div>
+    <div id="deckArea" class="deck-grid"></div>
+  </div>
 
-    <script>
-        let uploadedFilesData = [];
-        let cardBackgroundSrc = null;
+  <div class="loader-overlay" id="loader">
+    <div class="spinner"></div>
+    <div class="loader-text" id="loaderText">מחשב צירופים ומייצר קלפים... 🎯</div>
+  </div>
 
-        const dropZone = document.getElementById('bulkDropZone');
-        const fileInput = document.getElementById('bulkFileInput');
-        const bgFileInput = document.getElementById('bgFileInput');
+  <script>
+    let uploadedFilesData = [];
+    let cardBackgroundSrc = null;
 
-        bgFileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file && file.type.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    cardBackgroundSrc = ev.target.result;
-                    showToast('רקע הקלפים עודכן!', 'success');
-                };
-                reader.readAsDataURL(file);
-            }
-        });
+    const dropZone = document.getElementById('bulkDropZone');
+    const fileInput = document.getElementById('bulkFileInput');
+    const bgFileInput = document.getElementById('bgFileInput');
 
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = `toast ${type} show`;
-            toast.textContent = message;
-            container.appendChild(toast);
+    bgFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          cardBackgroundSrc = ev.target.result;
+          showToast('רקע הקלפים עודכן! 🎨', 'success');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
 
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type} show`;
+      toast.textContent = message;
+      container.appendChild(toast);
 
-        ['dragenter', 'dragover'].forEach(name => {
-            dropZone.addEventListener(name, (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
-        });
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
 
-        ['dragleave', 'drop'].forEach(name => {
-            dropZone.addEventListener(name, (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); });
-        });
+    ['dragenter', 'dragover'].forEach(name => {
+      dropZone.addEventListener(name, (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    });
 
-        dropZone.addEventListener('drop', (e) => handleFiles(e.dataTransfer.files));
-        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+    ['dragleave', 'drop'].forEach(name => {
+      dropZone.addEventListener(name, (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); });
+    });
 
-        function handleFiles(files) {
-            const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
-            if (validFiles.length === 0) {
-                showToast('נא לבחור קבצי תמונה בלבד', 'error');
-                return;
-            }
+    dropZone.addEventListener('drop', (e) => handleFiles(e.dataTransfer.files));
+    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
 
-            showLoader(true, 'מעלה ומעבד תמונות... 🎯');
+    function handleFiles(files) {
+      const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
+      if (validFiles.length === 0) {
+        showToast('נא לבחור קבצי תמונה בלבד', 'error');
+        return;
+      }
 
-            let loadedInBatch = 0;
-            validFiles.forEach((file) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    uploadedFilesData.push({
-                        id: Date.now() + Math.random(),
-                        name: file.name,
-                        src: e.target.result
-                    });
-                    loadedInBatch++;
-                    if (loadedInBatch === validFiles.length) {
-                        updateImagesUI();
-                        showLoader(false);
-                        showToast(`נוספו ${validFiles.length} תמונות בהצלחה!`, 'success');
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
+      showLoader(true, 'מעלה ומעבד תמונות... 🎯');
 
-            fileInput.value = '';
-        }
-
-        function updateImagesUI() {
-            const grid = document.getElementById('imagesGrid');
-            const counter = document.getElementById('imagesCounter');
-            grid.innerHTML = '';
-            counter.textContent = `${uploadedFilesData.length} תמונות הועלו`;
-
-            uploadedFilesData.forEach((item) => {
-                const card = document.createElement('div');
-                card.className = 'image-item';
-                card.innerHTML = `
-            <img src="${item.src}" class="image-item-preview" alt="preview">
-            <span class="image-item-name" title="${item.name}">${item.name}</span>
-            <button class="btn-remove-img" onclick="removeImage('${item.id}')" title="הסר תמונה">🗑️</button>
-          `;
-                grid.appendChild(card);
-            });
-        }
-
-        function removeImage(id) {
-            uploadedFilesData = uploadedFilesData.filter(item => item.id.toString() !== id.toString());
+      let loadedInBatch = 0;
+      validFiles.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          uploadedFilesData.push({
+            id: Date.now() + Math.random(),
+            name: file.name,
+            src: e.target.result
+          });
+          loadedInBatch++;
+          if (loadedInBatch === validFiles.length) {
             updateImagesUI();
-            showToast('התמונה הוסרה', 'info');
+            showLoader(false);
+            showToast(`נוספו ${validFiles.length} תמונות בהצלחה! ✨`, 'success');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      fileInput.value = '';
+    }
+
+    function updateImagesUI() {
+      const grid = document.getElementById('imagesGrid');
+      const counter = document.getElementById('imagesCounter');
+      grid.innerHTML = '';
+      counter.textContent = `${uploadedFilesData.length} תמונות הועלו`;
+
+      uploadedFilesData.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'image-item';
+        card.innerHTML = `
+          <img src="${item.src}" class="image-item-preview" alt="preview">
+          <span class="image-item-name" title="${item.name}">${item.name}</span>
+          <button class="btn-remove-img" onclick="removeImage('${item.id}')" title="הסר תמונה">🗑️</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function removeImage(id) {
+      uploadedFilesData = uploadedFilesData.filter(item => item.id.toString() !== id.toString());
+      updateImagesUI();
+      showToast('התמונה הוסרה', 'info');
+    }
+
+    function resetGame() {
+      uploadedFilesData = [];
+      cardBackgroundSrc = null;
+      document.getElementById('bgFileInput').value = '';
+      updateImagesUI();
+      document.getElementById('deckArea').innerHTML = '';
+      document.getElementById('infoSummary').style.display = 'none';
+      showToast('המשחק אופס בהצלחה! ניתן להתחיל מחדש 🔄', 'info');
+    }
+
+    function showLoader(show, message = 'מחשב צירופים ומייצר קלפים... 🎯') {
+      const loader = document.getElementById('loader');
+      const loaderText = document.getElementById('loaderText');
+      loaderText.textContent = message;
+      loader.style.display = show ? 'flex' : 'none';
+    }
+
+    function getOrderN(totalImages) {
+      if (totalImages >= 57) return 7;
+      if (totalImages >= 31) return 5;
+      if (totalImages >= 13) return 3;
+      if (totalImages >= 7) return 2;
+      return 0;
+    }
+
+    function generateProjectivePlaneIndexes(n) {
+      let cards = [];
+      let firstCard = [0];
+      for (let i = 0; i < n; i++) firstCard.push(i + 1);
+      cards.push(firstCard);
+
+      for (let j = 0; j < n; j++) {
+        let card = [0];
+        for (let k = 0; k < n; k++) card.push((n + 1) + j * n + k);
+        cards.push(card);
+      }
+
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          let card = [i + 1];
+          for (let k = 0; k < n; k++) card.push((n + 1) + k * n + (i * k + j) % n);
+          cards.push(card);
+        }
+      }
+      return cards;
+    }
+
+    function getLayoutTemplates(count) {
+      let baseSlots = [];
+
+      if (count === 3) {
+        baseSlots = [
+          { top: 50, left: 50, baseSize: 95 },
+          { top: 25, left: 30, baseSize: 70 },
+          { top: 72, left: 68, baseSize: 75 }
+        ];
+      } else if (count === 4) {
+        baseSlots = [
+          { top: 50, left: 50, baseSize: 85 },
+          { top: 22, left: 35, baseSize: 65 },
+          { top: 75, left: 30, baseSize: 70 },
+          { top: 55, left: 78, baseSize: 60 }
+        ];
+      } else if (count === 6) {
+        baseSlots = [
+          { top: 50, left: 50, baseSize: 78 },
+          { top: 22, left: 50, baseSize: 58 },
+          { top: 38, left: 20, baseSize: 65 },
+          { top: 78, left: 30, baseSize: 55 },
+          { top: 78, left: 70, baseSize: 60 },
+          { top: 38, left: 80, baseSize: 52 }
+        ];
+      } else {
+        baseSlots = [
+          { top: 50, left: 50, baseSize: 72 },
+          { top: 20, left: 32, baseSize: 52 },
+          { top: 20, left: 68, baseSize: 48 },
+          { top: 48, left: 18, baseSize: 55 },
+          { top: 48, left: 82, baseSize: 48 },
+          { top: 78, left: 25, baseSize: 46 },
+          { top: 80, left: 55, baseSize: 54 },
+          { top: 72, left: 80, baseSize: 42 }
+        ];
+      }
+
+      const shuffledSlots = [...baseSlots].sort(() => Math.random() - 0.5);
+
+      return shuffledSlots.map(slot => {
+        const sizeVariation = Math.floor(Math.random() * 16) - 8;
+        const rot = Math.floor(Math.random() * 360);
+        return {
+          top: slot.top,
+          left: slot.left,
+          size: Math.max(35, slot.baseSize + sizeVariation),
+          rot: rot
+        };
+      });
+    }
+
+    function renderDeck(cardIndexesList, itemsPerCard, totalImages) {
+      const deckArea = document.getElementById('deckArea');
+      const infoSummary = document.getElementById('infoSummary');
+      const shape = document.getElementById('cardShape').value;
+      const bgColor = document.getElementById('cardBgColor').value;
+      const borderColor = document.getElementById('borderColor').value;
+      const mask = document.getElementById('maskStyle').value;
+
+      deckArea.innerHTML = '';
+
+      infoSummary.style.display = 'block';
+      infoSummary.innerHTML = `✨ נוצרו <strong>${cardIndexesList.length}</strong> קלפים! כל קלף מכיל <strong>${itemsPerCard}</strong> איורים. (בשימוש ${totalImages} תמונות מתוך ${uploadedFilesData.length} שהועלו).`;
+
+      cardIndexesList.forEach((cardSymbols) => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = `dobble-card ${shape}`;
+        cardDiv.style.backgroundColor = bgColor;
+        cardDiv.style.borderColor = borderColor;
+
+        if (cardBackgroundSrc) {
+          cardDiv.style.backgroundImage = `url(${cardBackgroundSrc})`;
+          cardDiv.style.backgroundSize = 'cover';
+          cardDiv.style.backgroundPosition = 'center';
         }
 
-        function resetGame() {
-            uploadedFilesData = [];
-            cardBackgroundSrc = null;
-            document.getElementById('bgFileInput').value = '';
-            updateImagesUI();
-            document.getElementById('deckArea').innerHTML = '';
-            document.getElementById('infoSummary').style.display = 'none';
-            showToast('המשחק אופס בהצלחה! ניתן להתחיל מחדש', 'info');
+        const positions = getLayoutTemplates(itemsPerCard);
+
+        cardSymbols.forEach((symbolIdx, i) => {
+          if (symbolIdx < uploadedFilesData.length) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'symbol-wrapper';
+
+            const pos = positions[i];
+            wrapper.style.top = pos.top + '%';
+            wrapper.style.left = pos.left + '%';
+            wrapper.style.width = pos.size + 'px';
+            wrapper.style.height = pos.size + 'px';
+            wrapper.style.transform = `translate(-50%, -50%) rotate(${pos.rot}deg)`;
+
+            const img = document.createElement('img');
+            img.src = uploadedFilesData[symbolIdx].src;
+            img.className = `symbol-img ${mask}`;
+
+            wrapper.appendChild(img);
+            cardDiv.appendChild(wrapper);
+          }
+        });
+
+        deckArea.appendChild(cardDiv);
+      });
+    }
+
+    function processAndGenerate() {
+      const totalCount = uploadedFilesData.length;
+      if (totalCount < 7) {
+        showToast('יש להעלות לפחות 7 תמונות (ליצירת 3 איורים בכל קלף)', 'error');
+        return;
+      }
+
+      showLoader(true, 'מחשב צירופים ומייצר קלפים... 🎯');
+
+      setTimeout(() => {
+        const n = getOrderN(totalCount);
+        if (n === 0) {
+          showToast('כמות התמונות אינה מספקת', 'error');
+          showLoader(false);
+          return;
         }
 
-        function showLoader(show, message = 'מחשב צירופים ומייצר קלפים... 🎯') {
-            const loader = document.getElementById('loader');
-            const loaderText = document.getElementById('loaderText');
-            loaderText.textContent = message;
-            loader.style.display = show ? 'flex' : 'none';
-        }
+        const itemsPerCard = n + 1;
+        const totalRequiredImages = n * n + n + 1;
+        const cardIndexesList = generateProjectivePlaneIndexes(n);
 
-        function getOrderN(totalImages) {
-            if (totalImages >= 57) return 7;
-            if (totalImages >= 31) return 5;
-            if (totalImages >= 13) return 3;
-            if (totalImages >= 7) return 2;
-            return 0;
-        }
-
-        function generateProjectivePlaneIndexes(n) {
-            let cards = [];
-            let firstCard = [0];
-            for (let i = 0; i < n; i++) firstCard.push(i + 1);
-            cards.push(firstCard);
-
-            for (let j = 0; j < n; j++) {
-                let card = [0];
-                for (let k = 0; k < n; k++) card.push((n + 1) + j * n + k);
-                cards.push(card);
-            }
-
-            for (let i = 0; i < n; i++) {
-                for (let j = 0; j < n; j++) {
-                    let card = [i + 1];
-                    for (let k = 0; k < n; k++) card.push((n + 1) + k * n + (i * k + j) % n);
-                    cards.push(card);
-                }
-            }
-            return cards;
-        }
-
-        // תבניות מיקומים עשירות כולל המרכז ומשחק גדלים דינמי
-        function getLayoutTemplates(count) {
-            let baseSlots = [];
-
-            if (count === 3) {
-                baseSlots = [
-                    { top: 50, left: 50, baseSize: 95 }, // במרכז גדול מאוד
-                    { top: 25, left: 30, baseSize: 70 },
-                    { top: 72, left: 68, baseSize: 75 }
-                ];
-            } else if (count === 4) {
-                baseSlots = [
-                    { top: 50, left: 50, baseSize: 85 }, // במרכז
-                    { top: 22, left: 35, baseSize: 65 },
-                    { top: 75, left: 30, baseSize: 70 },
-                    { top: 55, left: 78, baseSize: 60 }
-                ];
-            } else if (count === 6) {
-                baseSlots = [
-                    { top: 50, left: 50, baseSize: 78 }, // במרכז
-                    { top: 22, left: 50, baseSize: 58 },
-                    { top: 38, left: 20, baseSize: 65 },
-                    { top: 78, left: 30, baseSize: 55 },
-                    { top: 78, left: 70, baseSize: 60 },
-                    { top: 38, left: 80, baseSize: 52 }
-                ];
-            } else { // 8 איורים לקלף
-                baseSlots = [
-                    { top: 50, left: 50, baseSize: 72 }, // במרכז
-                    { top: 20, left: 32, baseSize: 52 },
-                    { top: 20, left: 68, baseSize: 48 },
-                    { top: 48, left: 18, baseSize: 55 },
-                    { top: 48, left: 82, baseSize: 48 },
-                    { top: 78, left: 25, baseSize: 46 },
-                    { top: 80, left: 55, baseSize: 54 },
-                    { top: 72, left: 80, baseSize: 42 }
-                ];
-            }
-
-            // ערבוב המיקומים (Shuffle) כדי שכל קלף יראה שונה לחלוטין
-            const shuffledSlots = [...baseSlots].sort(() => Math.random() - 0.5);
-
-            // הוספת אקראיות קלה לגודל ולזווית לכל משבצת
-            return shuffledSlots.map(slot => {
-                const sizeVariation = Math.floor(Math.random() * 16) - 8; // שינוי גודל +-8px
-                const rot = Math.floor(Math.random() * 360);
-                return {
-                    top: slot.top,
-                    left: slot.left,
-                    size: Math.max(35, slot.baseSize + sizeVariation),
-                    rot: rot
-                };
-            });
-        }
-
-        function renderDeck(cardIndexesList, itemsPerCard, totalImages) {
-            const deckArea = document.getElementById('deckArea');
-            const infoSummary = document.getElementById('infoSummary');
-            const shape = document.getElementById('cardShape').value;
-            const bgColor = document.getElementById('cardBgColor').value;
-            const borderColor = document.getElementById('borderColor').value;
-            const mask = document.getElementById('maskStyle').value;
-
-            deckArea.innerHTML = '';
-
-            infoSummary.style.display = 'block';
-            infoSummary.innerHTML = `✨ נוצרו <strong>${cardIndexesList.length}</strong> קלפים! כל קלף מכיל <strong>${itemsPerCard}</strong> איורים. (בשימוש ${totalImages} תמונות מתוך ${uploadedFilesData.length} שהועלו).`;
-
-            cardIndexesList.forEach((cardSymbols) => {
-                const cardDiv = document.createElement('div');
-                cardDiv.className = `dobble-card ${shape}`;
-                cardDiv.style.backgroundColor = bgColor;
-                cardDiv.style.borderColor = borderColor;
-
-                if (cardBackgroundSrc) {
-                    cardDiv.style.backgroundImage = `url(${cardBackgroundSrc})`;
-                    cardDiv.style.backgroundSize = 'cover';
-                    cardDiv.style.backgroundPosition = 'center';
-                }
-
-                // יצירת סידור דינמי ומעורבב ייחודי לקלף הזה
-                const positions = getLayoutTemplates(itemsPerCard);
-
-                cardSymbols.forEach((symbolIdx, i) => {
-                    if (symbolIdx < uploadedFilesData.length) {
-                        const wrapper = document.createElement('div');
-                        wrapper.className = 'symbol-wrapper';
-
-                        const pos = positions[i];
-                        wrapper.style.top = pos.top + '%';
-                        wrapper.style.left = pos.left + '%';
-                        wrapper.style.width = pos.size + 'px';
-                        wrapper.style.height = pos.size + 'px';
-                        wrapper.style.transform = `translate(-50%, -50%) rotate(${pos.rot}deg)`;
-
-                        const img = document.createElement('img');
-                        img.src = uploadedFilesData[symbolIdx].src;
-                        img.className = `symbol-img ${mask}`;
-
-                        wrapper.appendChild(img);
-                        cardDiv.appendChild(wrapper);
-                    }
-                });
-
-                deckArea.appendChild(cardDiv);
-            });
-        }
-
-        function processAndGenerate() {
-            const totalCount = uploadedFilesData.length;
-            if (totalCount < 7) {
-                showToast('יש להעלות לפחות 7 תמונות (ליצירת 3 איורים בכל קלף)', 'error');
-                return;
-            }
-
-            showLoader(true, 'מחשב צירופים ומייצר קלפים... 🎯');
-
-            setTimeout(() => {
-                const n = getOrderN(totalCount);
-                if (n === 0) {
-                    showToast('כמות התמונות אינה מספקת', 'error');
-                    showLoader(false);
-                    return;
-                }
-
-                const itemsPerCard = n + 1;
-                const totalRequiredImages = n * n + n + 1;
-                const cardIndexesList = generateProjectivePlaneIndexes(n);
-
-                renderDeck(cardIndexesList, itemsPerCard, totalRequiredImages);
-                showLoader(false);
-                showToast('הקלפים נוצרו בהצלחה!', 'success');
-            }, 500);
-        }
-    </script>
-
+        renderDeck(cardIndexesList, itemsPerCard, totalRequiredImages);
+        showLoader(false);
+        showToast('הקלפים נוצרו בהצלחה! 🎉', 'success');
+      }, 500);
+    }
+  </script>
 </body>
 </html>

@@ -3,117 +3,408 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>משחקיישן</title>
+  <title>משחקיישן ✂️🎲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f4f7f6;
-      margin: 0;
-      padding: 40px 20px;
-      color: #333;
+    :root {
+      --paper-cream: #fdfbf7;
+      --paper-peach: #ffccb6;
+      --paper-mint: #b5ead7;
+      --paper-sky: #c7ceea;
+      --paper-yellow: #fff1ac;
+      --paper-coral: #ff9aa2;
+      --text-dark: #2d3436;
+      --text-muted: #636e72;
+      --cut-shadow: 0 10px 25px rgba(45, 52, 54, 0.12), 0 4px 8px rgba(45, 52, 54, 0.08);
+      --cut-shadow-hover: 0 18px 35px rgba(45, 52, 54, 0.18), 0 8px 15px rgba(45, 52, 54, 0.1);
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Rubik', 'Varela Round', sans-serif;
+      background-color: var(--paper-cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 40px 20px 60px;
+      /* מרקם נייר עדין */
+      background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* שכבות מגזרות נייר ברקע */
+    .paper-bg-layer {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.09));
+    }
+
+    .layer-top-right {
+      top: -60px;
+      right: -60px;
+      width: 340px;
+      height: 340px;
+      background: var(--paper-peach);
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .layer-top-left {
+      top: 40px;
+      left: -80px;
+      width: 280px;
+      height: 280px;
+      background: var(--paper-mint);
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: floatSlow 11s ease-in-out infinite reverse;
+    }
+
+    .layer-bottom-right {
+      bottom: -90px;
+      right: 10%;
+      width: 380px;
+      height: 260px;
+      background: var(--paper-yellow);
+      border-radius: 50% 50% 20% 80% / 60% 70% 30% 40%;
+      animation: floatSlow 10s ease-in-out infinite;
+    }
+
+    .layer-bottom-left {
+      bottom: -50px;
+      left: -50px;
+      width: 320px;
+      height: 320px;
+      background: var(--paper-sky);
+      border-radius: 35% 65% 50% 50% / 40% 35% 65% 60%;
+      animation: floatSlow 12s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+
     .container {
-      max-width: 800px;
+      max-width: 1020px;
       margin: 0 auto;
       text-align: center;
+      position: relative;
+      z-index: 1;
     }
+
+    /* באנר כותרת בסגנון גזיר נייר מובלט */
+    .hero-cutout {
+      background: #ffffff;
+      display: inline-block;
+      padding: 28px 48px;
+      border-radius: 28px;
+      box-shadow: var(--cut-shadow);
+      border: 4px dashed #ffd166;
+      margin-bottom: 35px;
+      position: relative;
+      transform: rotate(-1deg);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hero-cutout:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: -16px;
+      left: 24px;
+      background: var(--paper-coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(255, 154, 162, 0.5);
+      transform: rotate(-4deg);
+    }
+
     h1 {
-      color: #2c3e50;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900;
+      color: #2d3436;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .bounce-emoji {
+      display: inline-block;
+      animation: bounceIcon 2.4s infinite ease-in-out;
+    }
+
+    .bounce-emoji.delay {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes bounceIcon {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-10px) rotate(-8deg); }
+      60% { transform: translateY(-5px) rotate(6deg); }
+    }
+
+    h2 {
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 600;
+      color: #e17055;
       margin-bottom: 10px;
     }
+
     p.subtitle {
-      color: #666;
-      margin-bottom: 30px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 500;
     }
+
+    /* גריד כרטיסי המשחקים */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin-top: 20px;
     }
+
     .card {
-      background: white;
-      border-radius: 12px;
-      padding: 25px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 30px 22px;
       text-decoration: none;
       color: inherit;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      transition: transform 0.2s, box-shadow 0.2s;
-      border: 1px solid #e1e8ed;
+      box-shadow: var(--cut-shadow);
+      border: 3px solid #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: cardPopIn 0.6s backwards;
     }
+
+    /* הטיה קלה לכל קלף ליצירת מראה עבודת יד */
+    .card:nth-child(odd) { transform: rotate(-1.2deg); }
+    .card:nth-child(even) { transform: rotate(1.2deg); }
+
     .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      transform: translateY(-10px) rotate(0deg) scale(1.03);
+      box-shadow: var(--cut-shadow-hover);
+      z-index: 5;
     }
-    .card-icon {
-      font-size: 40px;
-      margin-bottom: 15px;
+
+    /* שכבת נייר פנימית עליונה בכל כרטיס */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -35px;
+      right: -35px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      opacity: 0.45;
+      transition: transform 0.4s ease;
+      z-index: 0;
     }
+
+    .card:hover::before {
+      transform: scale(1.35);
+    }
+
+    .card-quartets::before { background: #74b9ff; }
+    .card-dobble::before { background: #a29bfe; }
+    .card-bingo::before { background: #55efc4; }
+    .card-domino::before { background: #ffeaa7; }
+    .card-puzzle::before { background: #fab1a0; }
+    .card-match::before { background: #fd79a8; }
+    .card-double::before { background: #81ecec; }
+
+    .card-icon-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.08), 0 6px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card:hover .card-icon-wrap {
+      transform: scale(1.15) rotate(-6deg);
+    }
+
+    .card-quartets .card-icon-wrap { background: #e3f2fd; }
+    .card-dobble .card-icon-wrap { background: #ede7f6; }
+    .card-bingo .card-icon-wrap { background: #e0f2f1; }
+    .card-domino .card-icon-wrap { background: #fff8e1; }
+    .card-puzzle .card-icon-wrap { background: #fbe9e7; }
+    .card-match .card-icon-wrap { background: #fce4ec; }
+    .card-double .card-icon-wrap { background: #e0f7fa; }
+
     .card-title {
-      font-size: 20px;
-      font-weight: bold;
-      color: #2b6cb0;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text-dark);
       margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
     }
+
     .card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+    }
+
+    .card-cta {
+      margin-top: auto;
+      background: #f1f2f6;
+      color: #2d3436;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 20px;
+      transition: all 0.25s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card:hover .card-cta {
+      background: #2d3436;
+      color: #ffffff;
+    }
+
+    /* פתיחת הפאזל הראשי שהיה נעול (עכשיו פעיל וזמין!) */
+    .new-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #00b894;
+      color: white;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 184, 148, 0.35);
+      z-index: 2;
+    }
+
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: translateY(25px) scale(0.92); }
+      100% { opacity: 1; }
+    }
+
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.12s; }
+    .card:nth-child(3) { animation-delay: 0.19s; }
+    .card:nth-child(4) { animation-delay: 0.26s; }
+    .card:nth-child(5) { animation-delay: 0.33s; }
+    .card:nth-child(6) { animation-delay: 0.40s; }
+    .card:nth-child(7) { animation-delay: 0.47s; }
+
+    footer {
+      margin-top: 50px;
+      display: inline-block;
+      background: #ffffff;
+      padding: 10px 26px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
       font-size: 14px;
-      color: #666;
+      font-weight: 700;
+      color: var(--text-muted);
     }
   </style>
 </head>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
 <body>
 
-    <div class="container">
-        <h1>🎲 משחקיישן 🎯</h1>
-        <h2>💥 כשמשחק הופך לאקשן משפחתי! 👨‍👩‍👧‍👦✨</h2>
-        <p class="subtitle">בחרו את המשחק שברצונכם ליצור ולעצב:</p>
+  <!-- שכבות מגזרות נייר ברקע -->
+  <div class="paper-bg-layer layer-top-right"></div>
+  <div class="paper-bg-layer layer-top-left"></div>
+  <div class="paper-bg-layer layer-bottom-right"></div>
+  <div class="paper-bg-layer layer-bottom-left"></div>
 
-        <div class="games-grid">
-            <a href="quartets.html" class="card">
-                <div class="card-icon">🎴</div>
-                <div class="card-title">רביעיות</div>
-                <div class="card-desc">יוצר קלפי רביעיות אישיים</div>
-            </a>
-
-            <a href="dobble.html" class="card">
-                <div class="card-icon">🔍</div>
-                <div class="card-title">דאבל</div>
-                <div class="card-desc">יוצר משחק זיהוי מהיר</div>
-            </a>
-
-            <a href="bingo.html" class="card">
-                <div class="card-icon">🎰</div>
-                <div class="card-title">בינגו</div>
-                <div class="card-desc">מחולל לוחות בינגו מותאמים</div>
-            </a>
-
-            <a href="domino.html" class="card">
-                <div class="card-icon">🀄</div>
-                <div class="card-title">דומינו</div>
-                <div class="card-desc">יוצר אבני דומינו להדפסה</div>
-            </a>
-            <span title="בקרוב!" style="cursor: not-allowed;">
-                <a href="Puzzle.html" class="card" style="pointer-events: none; opacity: 0.5; cursor: default; text-decoration: none;" aria-disabled="true">
-                    <div class="card-icon">🧩</div>
-                    <div class="card-title">פאזל</div>
-                    <div class="card-desc">פאזל מתמונה בצוקה שבוחרים!</div>
-                </a>
-            </span>
-                <a href="Puzzel2Diff.html" class="card">
-                    <div class="card-icon">🧩👀</div>
-                    <div class="card-title">מאטצ' פאזל</div>
-                    <div class="card-desc">יוצר ערכת פאזלים 2 חלקים מתמונות וטקסטים</div>
-                </a>
-                <a href="doublePuzzle.html" class="card">
-                    <div class="card-icon">🧩✌️</div>
-                    <div class="card-title">דאבל פאזל</div>
-                    <div class="card-desc">יוצר ערכת פאזלים 2 חלקים מתמונה אחת כל פאזל</div>
-                </a>
-        </div>
+  <div class="container">
+    <div class="hero-cutout">
+      <div class="hero-badge">✂️ סטודיו מגזרות נייר משפחתי</div>
+      <h1><span class="bounce-emoji">🎲</span> משחקיישן <span class="bounce-emoji delay">🎯</span></h1>
+      <h2>💥 כשמשחק הופך לאקשן משפחתי! 👨‍👩‍👧‍👦✨</h2>
+      <p class="subtitle">בחרו את המשחק שברצונכם לעצב, להדפיס ולשחק יחד:</p>
     </div>
-    <p class="subtitle">©️מיכל אליאך</p>
+
+    <div class="games-grid">
+      <a href="quartets.html" class="card card-quartets">
+        <div class="card-icon-wrap">🎴</div>
+        <div class="card-title">רביעיות</div>
+        <div class="card-desc">יוצר קלפי רביעיות אישיים עם תמונות וקטגוריות משלכם</div>
+        <span class="card-cta">יאללה לעצב ✨</span>
+      </a>
+
+      <a href="dobble.html" class="card card-dobble">
+        <div class="card-icon-wrap">🔍</div>
+        <div class="card-title">דאבל</div>
+        <div class="card-desc">משחק זיהוי מהיר שבו תמיד יש איור אחד משותף</div>
+        <span class="card-cta">יאללה לעצב ✨</span>
+      </a>
+
+      <a href="bingo.html" class="card card-bingo">
+        <div class="card-icon-wrap">🎰</div>
+        <div class="card-title">בינגו</div>
+        <div class="card-desc">מחולל לוחות בינגו וכרטיסי הגרלה מתמונות ומילים</div>
+        <span class="card-cta">יאללה לעצב ✨</span>
+      </a>
+
+      <a href="domino.html" class="card card-domino">
+        <div class="card-icon-wrap">🀄</div>
+        <div class="card-title">דומינו</div>
+        <div class="card-desc">יוצר סט אבני דומינו מאוירות מוכן לגזירה והדפסה</div>
+        <span class="card-cta">יאללה לעצב ✨</span>
+      </a>
+
+      <a href="Puzzle.html" class="card card-puzzle">
+        <span class="new-tag">חדש! ✨</span>
+        <div class="card-icon-wrap">🧩</div>
+        <div class="card-title">פאזל צורות</div>
+        <div class="card-desc">פאזל מתמונה אחת במגוון צורות לבחירה: לב, כוכב, ענן ועוד</div>
+        <span class="card-cta">יאללה לעצב ✨</span>
+      </a>
+
+      <a href="Puzzel2Diff.html" class="card card-match">
+        <div class="card-icon-wrap">🧩👀</div>
+        <div class="card-title">מאטצ' פאזל</div>
+        <div class="card-desc">ערכת פאזלים של 2 חלקים להתאמת תמונה לטקסט או תמונה לתמונה</div>
+        <span class="card-cta">יאללה לעצב ✨</span>
+      </a>
+
+      <a href="doublePuzzle.html" class="card card-double">
+        <div class="card-icon-wrap">🧩✌️</div>
+        <div class="card-title">דאבל פאזל</div>
+        <div class="card-desc">ערכת פאזלים זוגיים שחוצים כל תמונה לשני חלקים מתאימים</div>
+        <span class="card-cta">יאללה לעצב ✨</span>
+      </a>
+    </div>
+
+    <footer>©️ מיכל אליאך • עוצב באהבה למשחקים משפחתיים ✂️🎨</footer>
+  </div>
+
 </body>
 </html>

@@ -3,512 +3,774 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>מחולל בינגו מקצועי</title>
+  <title>מחולל בינגו מקצועי 🎲✂️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;800&family=Heebo:wght@500;800&family=Varela+Round&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@500;700;800;900&family=Rubik:wght@500;700;800;900&family=Varela+Round&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary: #6c5ce7;
-      --primary-dark: #a29bfe;
-      --accent: #00cec9;
-      --danger: #ff7675;
-      --bg: #f0f3f7;
+      --primary: #00b894;
+      --primary-dark: #009477;
+      --accent: #ff7675;
+      --gold: #fdcb6e;
+      --danger: #d63031;
+      --paper-cream: #fdfcf7;
+      --paper-mint: #c8f7dc;
+      --paper-rose: #ffd6e0;
+      --paper-gold: #fff0b3;
       --card-bg: #ffffff;
       --text-main: #2d3436;
       --text-sub: #636e72;
-      --radius: 12px;
-      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 24px;
+      --paper-shadow: 0 12px 28px rgba(0, 184, 148, 0.11), 0 4px 10px rgba(0, 0, 0, 0.06);
     }
 
-    /* תיקון קריטי להדפסת צבעים ורקעים */
-    * { 
-      box-sizing: border-box; 
-      -webkit-print-color-adjust: exact !important; 
-      print-color-adjust: exact !important; 
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
 
     body {
-      font-family: 'Assistant', sans-serif;
-      background-color: var(--bg);
+      font-family: 'Rubik', 'Assistant', sans-serif;
+      background-color: var(--paper-cream);
+      background-image: radial-gradient(rgba(0, 184, 148, 0.07) 1.5px, transparent 0);
+      background-size: 24px 24px;
       color: var(--text-main);
-      margin: 0; padding: 20px;
+      margin: 0;
+      padding: 25px 20px 60px;
       line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .container { max-width: 1000px; margin: 0 auto; }
+    /* שכבות מגזרות נייר ברקע */
+    .paper-layer {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.08));
+    }
 
-    header { text-align: center; margin-bottom: 40px; }
-    header h1 { font-weight: 800; font-size: 2.5rem; color: var(--primary); margin: 0; }
-    header p { color: var(--text-sub); margin-top: 5px; }
+    .paper-1 {
+      top: -70px;
+      left: -60px;
+      width: 330px;
+      height: 330px;
+      background: var(--paper-mint);
+      border-radius: 48% 52% 64% 36% / 42% 55% 45% 58%;
+      animation: floatBingo 10s ease-in-out infinite;
+    }
+
+    .paper-2 {
+      top: 38%;
+      right: -85px;
+      width: 280px;
+      height: 280px;
+      background: var(--paper-rose);
+      border-radius: 62% 38% 45% 55% / 50% 44% 56% 50%;
+      animation: floatBingo 12s ease-in-out infinite reverse;
+    }
+
+    .paper-3 {
+      bottom: -80px;
+      left: 12%;
+      width: 360px;
+      height: 240px;
+      background: var(--paper-gold);
+      border-radius: 56% 44% 34% 66% / 62% 38% 62% 38%;
+      animation: floatBingo 9s ease-in-out infinite;
+    }
+
+    @keyframes floatBingo {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-13px) rotate(3deg); }
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .hero-banner {
+      background: #ffffff;
+      display: inline-block;
+      padding: 20px 40px;
+      border-radius: 28px;
+      box-shadow: var(--paper-shadow);
+      border: 3px dashed #55efc4;
+      transform: rotate(-0.8deg);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+      to { opacity: 1; transform: scale(1) rotate(-0.8deg); }
+    }
+
+    header h1 {
+      font-weight: 900;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      color: #00896f;
+      margin: 0;
+    }
+
+    header p {
+      color: var(--text-sub);
+      margin-top: 6px;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
 
     .setup-card {
       background: var(--card-bg);
       border-radius: var(--radius);
       padding: 30px;
-      box-shadow: var(--shadow);
+      border: 3px solid #ffffff;
+      box-shadow: var(--paper-shadow);
       margin-bottom: 30px;
     }
 
     .section-title {
-      font-weight: 700; font-size: 1.1rem;
-      margin-bottom: 20px; color: var(--primary);
-      display: flex; align-items: center; gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      color: #00896f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f0fff9;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border-right: 5px solid var(--primary);
     }
 
     .grid-settings {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin-bottom: 30px;
+      gap: 18px;
+      margin-bottom: 28px;
     }
 
-    .field { display: flex; flex-direction: column; gap: 8px; }
-    label { font-weight: 600; font-size: 0.9rem; color: var(--text-sub); }
-    
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
     input[type="text"], input[type="number"], select, textarea {
-      padding: 12px 15px;
-      border: 2px solid #edf2f7;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border: 2px solid #dfe6e9;
+      border-radius: 12px;
       font-size: 1rem;
-      transition: all 0.3s;
+      font-family: inherit;
+      background: #ffffff;
+      transition: all 0.2s ease;
       outline: none;
     }
 
-    .color-input-wrapper { display: flex; align-items: center; gap: 10px; background: #f8f9fa; padding: 8px; border-radius: 10px; border: 2px solid #edf2f7; }
-    input[type="color"] { border: none; width: 40px; height: 40px; cursor: pointer; background: none; }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.14);
+    }
 
-    .input-group { display: flex; gap: 10px; margin-top: 10px; }
-    .input-group input { flex: 1; }
+    .color-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid #dfe6e9;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input[type="color"] {
+      border: none;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      background: none;
+      padding: 0;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .input-group input {
+      flex: 1;
+      min-width: 200px;
+    }
 
     .btn {
-      padding: 12px 25px;
-      border-radius: 10px;
+      padding: 13px 24px;
+      border-radius: 16px;
       border: none;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 15.5px;
+      font-family: inherit;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
     }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-primary:hover { background: #5b4bc4; transform: translateY(-2px); }
-    .btn-accent { background: var(--accent); color: white; }
-    .btn-outline { background: transparent; border: 2px solid #edf2f7; color: var(--text-sub); }
 
-    .pool-container { margin-top: 30px; padding-top: 20px; border-top: 1px solid #edf2f7; }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #1dd1a1 0%, #00b894 100%);
+      color: white;
+      box-shadow: 0 6px 0 #00896f, 0 10px 20px rgba(0, 184, 148, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 0 #00896f, 0 14px 24px rgba(0, 184, 148, 0.3);
+    }
+
+    .btn-accent {
+      background: linear-gradient(180deg, #ff8787 0%, #ff7675 100%);
+      color: white;
+      box-shadow: 0 5px 0 #d63031, 0 8px 16px rgba(255, 118, 117, 0.25);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border: 2px solid #dfe6e9;
+      color: var(--text-sub);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+
+    .btn-outline:hover {
+      border-color: #b2bec3;
+      color: var(--text-main);
+    }
+
+    .pool-container {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 3px dashed #dfe6e9;
+    }
+
     .items-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
       gap: 12px;
       max-height: 250px;
       overflow-y: auto;
-      padding: 10px;
-      background: #fdfdfd;
-      border-radius: 10px;
+      padding: 12px;
+      background: #fafcfb;
+      border-radius: 16px;
+      border: 2px dashed #dfe6e9;
     }
+
     .chip {
-      background: white; border: 1px solid #edf2f7;
-      padding: 8px; border-radius: 8px;
-      display: flex; align-items: center; gap: 8px;
-      font-size: 0.9rem;
+      background: white;
+      border: 2px solid #edf2f7;
+      padding: 8px 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease;
     }
-    .chip img { width: 35px; height: 35px; object-fit: cover; border-radius: 5px; }
-    .chip .remove { margin-right: auto; color: var(--danger); cursor: pointer; font-weight: bold; }
+
+    .chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .chip img {
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .chip .remove {
+      margin-right: auto;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: 900;
+      padding: 0 4px;
+      transition: transform 0.2s;
+    }
+
+    .chip .remove:hover {
+      transform: scale(1.25);
+    }
 
     .dropzone {
-      border: 2px dashed #cbd5e0;
-      background: #f8fafc;
-      padding: 30px;
+      border: 3px dashed var(--primary);
+      background: linear-gradient(135deg, #f0fff9 0%, #e6fcf5 100%);
+      padding: 28px;
       text-align: center;
-      border-radius: var(--radius);
+      border-radius: 20px;
       cursor: pointer;
       margin: 20px 0;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 14px rgba(0, 184, 148, 0.08);
+    }
+
+    .dropzone:hover {
+      transform: translateY(-3px) scale(1.01);
+      background: #d8f9ee;
     }
 
     /* עיצוב הלוחות להדפסה */
     .bingo-board {
-      background-color: white; 
-      background-size: cover; 
+      background-color: white;
+      background-size: cover;
       background-position: center;
-      width: 19cm; 
+      width: 19cm;
       min-height: 25cm;
-      margin: 40px auto; 
-      padding: 25px;
-      border-radius: 15px; 
+      margin: 40px auto;
+      padding: 26px;
+      border-radius: 22px;
       border: 5px solid #2d3436;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.14);
       page-break-after: always;
       display: flex;
       flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .bingo-board:hover {
+      transform: translateY(-4px);
     }
 
     .board-header {
-      text-align: center; 
-      font-size: 36px; 
-      font-weight: 800;
-      color: white; 
-      padding: 15px; 
-      border-radius: 12px;
-      margin-bottom: 25px; 
+      text-align: center;
+      font-size: 36px;
+      font-weight: 900;
+      color: white;
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 24px;
       text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.15);
     }
 
-    .grid-table { 
-      display: grid; 
-      gap: 12px; 
+    .grid-table {
+      display: grid;
+      gap: 12px;
       flex-grow: 1;
     }
 
     .cell {
-      aspect-ratio: 1; 
-      border: 2px solid #2d3436;
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 10px; 
-      display: flex; 
+      aspect-ratio: 1;
+      border: 3px solid #2d3436;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 14px;
+      display: flex;
       align-items: center;
-      justify-content: center; 
-      text-align: center; 
+      justify-content: center;
+      text-align: center;
       padding: 10px;
+      box-shadow: 0 4px 0 rgba(45, 52, 54, 0.12);
+      transition: transform 0.2s ease;
     }
 
-    .cell img { max-width: 90%; max-height: 90%; object-fit: contain; }
+    .cell:hover {
+      transform: scale(1.03);
+    }
+
+    .cell img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+    }
 
     .caller-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
+      gap: 16px;
       width: 100%;
     }
 
     .caller-card {
-      border: 2px dashed var(--primary); 
-      border-radius: 10px;
-      padding: 20px; 
-      display: flex; 
-      align-items: center; 
+      border: 3px dashed var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
       justify-content: center;
-      height: 5cm; 
+      height: 5cm;
       background: white;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.07);
       page-break-inside: avoid;
+      transition: transform 0.2s ease;
     }
 
-    .caller-card img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .caller-card:hover {
+      transform: translateY(-3px) rotate(0.6deg);
+    }
+
+    .caller-card img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
 
     #loader {
-      display: none; position: fixed; inset: 0;
-      background: rgba(255,255,255,0.9); z-index: 1000;
-      flex-direction: column; align-items: center; justify-content: center;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(253, 252, 247, 0.92);
+      z-index: 1000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
     }
-    .spinner { width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .spinner {
+      width: 56px;
+      height: 56px;
+      border: 6px solid #c8f7dc;
+      border-top: 6px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .home-nav-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      border: 2px solid #e2e8f0;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .home-nav-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+      background-color: #f8fafc;
+      color: var(--primary);
+    }
+
+    .home-nav-btn .icon {
+      font-size: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .home-nav-btn:hover .icon {
+      transform: rotate(-10deg) scale(1.1);
+    }
 
     @media print {
-      .no-print { display: none !important; }
+      .no-print, .paper-layer, .home-nav-btn { display: none !important; }
       body { padding: 0; background: white; }
-      .bingo-board { 
-        margin: 0 auto; 
-        box-shadow: none; 
+      .bingo-board {
+        margin: 0 auto;
+        box-shadow: none;
         border-width: 4px;
-        width: 18cm; /* התאמה לדף A4 */
+        width: 18cm;
       }
       @page { size: A4; margin: 10mm; }
     }
   </style>
 </head>
 <body>
-    <!-- כפתור חזרה לדף הבית - קוד עצמאי -->
-    <style>
-        .home-nav-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #ffffff;
-            color: #2c3e50;
-            text-decoration: none;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            padding: 10px 18px;
-            border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-            border: 1px solid #e2e8f0;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
+  <div class="paper-layer paper-1"></div>
+  <div class="paper-layer paper-2"></div>
+  <div class="paper-layer paper-3"></div>
 
-            .home-nav-btn:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-                background-color: #f8fafc;
-                color: #2b6cb0;
-            }
+  <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
+    <span class="icon">🏠</span>
+    <span>למשחקים אחרים</span>
+  </a>
 
-            .home-nav-btn .icon {
-                font-size: 18px;
-            }
+  <div id="loader">
+    <div class="spinner"></div>
+    <p style="font-weight: 800; margin-top: 15px; color: #00896f; font-size: 1.15rem;">✂️ יוצר את הקסם, רק רגע...</p>
+  </div>
 
-        /* הסתרת הכפתור בזמן הדפסה */
-        @media print {
-            .home-nav-btn {
-                display: none !important;
-            }
-        }
-    </style>
+  <div class="container">
+    <header class="no-print">
+      <div class="hero-banner">
+        <h1>🎲 מחולל הבינגו שלי 🎉</h1>
+        <p>צרו לוחות בינגו מגניבים עם תמונות ומילים משפחתיות בתוך דקות ✨</p>
+      </div>
+    </header>
 
-    <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
-        <span class="icon">🏠</span>
-        <span>למשחקים אחרים</span>
-    </a>
-
-    <div id="loader">
-        <div class="spinner"></div>
-        <p style="font-weight: 700; margin-top: 15px;">יוצר את הקסם, רק רגע...</p>
-    </div>
-
-    <div class="container">
-        <header class="no-print">
-            <h1>🎲 מחולל הבינגו שלי</h1>
-            <p>צרו לוחות בינגו מעוצבים עם תמונות ומילים בתוך דקות</p>
-        </header>
-
-        <div class="setup-card no-print">
-            <div class="section-title">⚙️ הגדרות משחק</div>
-            <div class="grid-settings">
-                <div class="field">
-                    <label>כותרת המשחק</label>
-                    <input type="text" id="gameTitle" value="בינגו כיפי!">
-                </div>
-                <div class="field">
-                    <label>גודל הלוח</label>
-                    <select id="gridSize">
-                        <option value="3">3x3</option>
-                        <option value="4" selected>4x4</option>
-                        <option value="5">5x5</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>מספר לוחות</label>
-                    <input type="number" id="boardCount" value="5" min="1">
-                </div>
-            </div>
-
-            <div class="section-title">🎨 עיצוב ונראות</div>
-            <div class="grid-settings">
-                <div class="field">
-                    <label>צבע כותרת</label>
-                    <div class="color-input-wrapper">
-                        <input type="color" id="headerColor" value="#6c5ce7">
-                        <span>בחר צבע</span>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>צבע מילים</label>
-                    <div class="color-input-wrapper">
-                        <input type="color" id="wordColor" value="#2d3436" onchange="renderPreview()">
-                        <span>בחר צבע</span>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>פונט</label>
-                    <select id="fontFamily" onchange="renderPreview()">
-                        <option value="'Assistant', sans-serif">Assistant</option>
-                        <option value="'Heebo', sans-serif">Heebo</option>
-                        <option value="'Varela Round', sans-serif">Varela Round</option>
-                        <option value="Arial">Arial</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>רקע הלוח</label>
-                    <input type="file" id="bgInput" accept="image/*">
-                </div>
-            </div>
-
-            <div class="section-title">📝 תוכן</div>
-            <div class="field">
-                <label>הכנס מילים (מופרדות בפסיק):</label>
-                <div class="input-group">
-                    <input type="text" id="textInput" placeholder="שוקולד, עוגה, גלידה...">
-                    <button class="btn btn-accent" onclick="addWords()">➕ הוסף למאגר</button>
-                </div>
-            </div>
-
-            <div class="dropzone" onclick="document.getElementById('fileInput').click()">
-                <p style="font-weight: 700; color: var(--primary);">🖼️ לחצו כאן להעלאת תמונות</p>
-                <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
-            </div>
-
-            <div class="pool-container">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                    <label>מאגר: <span id="poolCounter" style="color: var(--primary);">0</span></label>
-                    <button class="btn-outline" style="padding: 5px 10px;" onclick="clearPool()">🗑️ נקה הכל</button>
-                </div>
-                <div id="poolPreview" class="items-grid"></div>
-            </div>
-
-            <div style="display: flex; gap: 15px; margin-top: 40px;">
-                <button class="btn btn-primary" style="flex: 2;" onclick="generate()">🎲 צור לוחות בינגו</button>
-                <button class="btn btn-outline" style="flex: 1;" onclick="window.print()">🖨️ הדפס / שמור ל-PDF</button>
-            </div>
+    <div class="setup-card no-print">
+      <div class="section-title">⚙️ הגדרות משחק</div>
+      <div class="grid-settings">
+        <div class="field">
+          <label>🏷️ כותרת המשחק</label>
+          <input type="text" id="gameTitle" value="בינגו כיפי!">
         </div>
+        <div class="field">
+          <label>📐 גודל הלוח</label>
+          <select id="gridSize">
+            <option value="3">3x3 (9 משבצות)</option>
+            <option value="4" selected>4x4 (16 משבצות)</option>
+            <option value="5">5x5 (25 משבצות)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>🗂️ מספר לוחות</label>
+          <input type="number" id="boardCount" value="5" min="1">
+        </div>
+      </div>
 
-        <div id="boardsOutput"></div>
-        <div id="callerOutput"></div>
+      <div class="section-title">🎨 עיצוב ונראות</div>
+      <div class="grid-settings">
+        <div class="field">
+          <label>🖍️ צבע כותרת</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="headerColor" value="#00b894">
+            <span>בחר צבע</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>🔤 צבע מילים</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="wordColor" value="#2d3436" onchange="renderPreview()">
+            <span>בחר צבע</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>✒️ פונט</label>
+          <select id="fontFamily" onchange="renderPreview()">
+            <option value="'Rubik', sans-serif">Rubik (רוביק)</option>
+            <option value="'Assistant', sans-serif">Assistant (אסיסטנט)</option>
+            <option value="'Heebo', sans-serif">Heebo (היבו)</option>
+            <option value="'Varela Round', sans-serif">Varela Round (ורלה)</option>
+            <option value="Arial">Arial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>🖼️ רקע הלוח (אופציונלי)</label>
+          <input type="file" id="bgInput" accept="image/*">
+        </div>
+      </div>
+
+      <div class="section-title">📝 תוכן המשחק</div>
+      <div class="field">
+        <label>✍️ הכנס מילים (מופרדות בפסיק או ירידת שורה):</label>
+        <div class="input-group">
+          <input type="text" id="textInput" placeholder="סבתא, פיצה, כדורגל, ים, גלידה...">
+          <button class="btn btn-accent" onclick="addWords()">➕ הוסף למאגר</button>
+        </div>
+      </div>
+
+      <div class="dropzone" onclick="document.getElementById('fileInput').click()">
+        <p style="font-weight: 800; color: #00896f; font-size: 1.1rem; margin: 0 0 4px;">🖼️ לחצו כאן או גררו תמונות למאגר</p>
+        <span style="color: #636e72; font-size: 0.9rem;">אפשר לבחור כמה תמונות שרוצים בבת אחת ✨</span>
+        <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+      </div>
+
+      <div class="pool-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <label style="font-size: 1.05rem;">📦 פריטים במאגר: <span id="poolCounter" style="color: #00896f; font-weight: 900;">0</span></label>
+          <button class="btn btn-outline" style="padding: 6px 14px; font-size: 0.9rem;" onclick="clearPool()">🗑️ נקה הכל</button>
+        </div>
+        <div id="poolPreview" class="items-grid"></div>
+      </div>
+
+      <div style="display: flex; gap: 15px; margin-top: 32px; flex-wrap: wrap;">
+        <button class="btn btn-primary" style="flex: 2; min-width: 220px;" onclick="generate()">🎲 צור לוחות בינגו</button>
+        <button class="btn btn-outline" style="flex: 1; min-width: 180px;" onclick="window.print()">🖨️ הדפס / שמור ל-PDF</button>
+      </div>
     </div>
 
-    <script>
-        let pool = [];
-        let boardBg = null;
+    <div id="boardsOutput"></div>
+    <div id="callerOutput"></div>
+  </div>
 
-        document.getElementById('bgInput').addEventListener('change', e => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = evt => boardBg = evt.target.result;
-                reader.readAsDataURL(file);
+  <script>
+    let pool = [];
+    let boardBg = null;
+
+    document.getElementById('bgInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = evt => boardBg = evt.target.result;
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById('fileInput').addEventListener('change', async e => {
+      const files = Array.from(e.target.files);
+      if (files.length === 0) return;
+      setLoading(true);
+      for (const file of files) {
+        const data = await toBase64(file);
+        pool.push({ type: 'img', value: data });
+      }
+      renderPreview();
+      setLoading(false);
+      e.target.value = '';
+    });
+
+    function addWords() {
+      const input = document.getElementById('textInput');
+      const words = input.value.split(/[,，\n]+/).map(w => w.trim()).filter(w => w);
+      words.forEach(w => pool.push({ type: 'text', value: w }));
+      input.value = '';
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const container = document.getElementById('poolPreview');
+      const color = document.getElementById('wordColor').value;
+      const font = document.getElementById('fontFamily').value;
+      container.innerHTML = '';
+      pool.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'chip';
+        if (item.type === 'img') {
+          div.innerHTML = `<img src="${item.value}"> <span>🖼️ תמונה</span>`;
+        } else {
+          div.innerHTML = `<span style="color:${color}; font-family:${font}; font-weight:700;">${item.value}</span>`;
+        }
+        const del = document.createElement('span');
+        del.className = 'remove';
+        del.innerHTML = '✕';
+        del.onclick = () => { pool.splice(idx, 1); renderPreview(); };
+        div.appendChild(del);
+        container.appendChild(div);
+      });
+      document.getElementById('poolCounter').textContent = pool.length;
+    }
+
+    function generate() {
+      const size = parseInt(document.getElementById('gridSize').value);
+      const count = parseInt(document.getElementById('boardCount').value);
+      const needed = size * size;
+
+      if (pool.length < needed) {
+        alert(`חסרים פריטים! צריך לפחות ${needed} (כרגע יש ${pool.length})`);
+        return;
+      }
+
+      setLoading(true);
+      setTimeout(() => {
+        const boardsOut = document.getElementById('boardsOutput');
+        const callerOut = document.getElementById('callerOutput');
+        const hColor = document.getElementById('headerColor').value;
+        const wColor = document.getElementById('wordColor').value;
+        const font = document.getElementById('fontFamily').value;
+        const title = document.getElementById('gameTitle').value;
+
+        boardsOut.innerHTML = '';
+        callerOut.innerHTML = '<h2 class="no-print" style="text-align:center; margin-top:50px; color:#00896f; font-weight:900;">📣 כרטיסי הגרלה לגזירה</h2>';
+
+        const callerGrid = document.createElement('div');
+        callerGrid.className = 'caller-grid';
+
+        for (let i = 0; i < count; i++) {
+          const board = document.createElement('div');
+          board.className = 'bingo-board';
+          if (boardBg) board.style.backgroundImage = `url(${boardBg})`;
+
+          const header = document.createElement('div');
+          header.className = 'board-header';
+          header.style.backgroundColor = hColor;
+          header.textContent = `${title} #${i + 1}`;
+
+          const grid = document.createElement('div');
+          grid.className = 'grid-table';
+          grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+
+          const shuffled = [...pool].sort(() => 0.5 - Math.random()).slice(0, needed);
+          shuffled.forEach(item => {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            if (item.type === 'img') {
+              cell.innerHTML = `<img src="${item.value}">`;
+            } else {
+              cell.textContent = item.value;
+              cell.style.color = wColor;
+              cell.style.fontFamily = font;
+              cell.style.fontWeight = '800';
+              cell.style.fontSize = size > 4 ? '1.1rem' : '1.4rem';
             }
-        });
+            grid.appendChild(cell);
+          });
 
-        document.getElementById('fileInput').addEventListener('change', async e => {
-            const files = Array.from(e.target.files);
-            setLoading(true);
-            for (const file of files) {
-                const data = await toBase64(file);
-                pool.push({ type: 'img', value: data });
-            }
-            renderPreview();
-            setLoading(false);
-            e.target.value = '';
-        });
-
-        function addWords() {
-            const input = document.getElementById('textInput');
-            const words = input.value.split(/[,，\n]+/).map(w => w.trim()).filter(w => w);
-            words.forEach(w => pool.push({ type: 'text', value: w }));
-            input.value = '';
-            renderPreview();
+          board.appendChild(header);
+          board.appendChild(grid);
+          boardsOut.appendChild(board);
         }
 
-        function renderPreview() {
-            const container = document.getElementById('poolPreview');
-            const color = document.getElementById('wordColor').value;
-            const font = document.getElementById('fontFamily').value;
-            container.innerHTML = '';
-            pool.forEach((item, idx) => {
-                const div = document.createElement('div');
-                div.className = 'chip';
-                if (item.type === 'img') {
-                    div.innerHTML = `<img src="${item.value}"> <span>תמונה</span>`;
-                } else {
-                    div.innerHTML = `<span style="color:${color}; font-family:${font}; font-weight:700;">${item.value}</span>`;
-                }
-                const del = document.createElement('span');
-                del.className = 'remove';
-                del.innerHTML = ' ✕';
-                del.onclick = () => { pool.splice(idx, 1); renderPreview(); };
-                div.appendChild(del);
-                container.appendChild(div);
-            });
-            document.getElementById('poolCounter').textContent = pool.length;
-        }
-
-        function generate() {
-            const size = parseInt(document.getElementById('gridSize').value);
-            const count = parseInt(document.getElementById('boardCount').value);
-            const needed = size * size;
-
-            if (pool.length < needed) {
-                alert(`חסרים פריטים! צריך לפחות ${needed} (כרגע יש ${pool.length})`);
-                return;
-            }
-
-            setLoading(true);
-            setTimeout(() => {
-                const boardsOut = document.getElementById('boardsOutput');
-                const callerOut = document.getElementById('callerOutput');
-                const hColor = document.getElementById('headerColor').value;
-                const wColor = document.getElementById('wordColor').value;
-                const font = document.getElementById('fontFamily').value;
-                const title = document.getElementById('gameTitle').value;
-
-                boardsOut.innerHTML = '';
-                callerOut.innerHTML = '<h2 class="no-print" style="text-align:center; margin-top:50px;">📣 כרטיסי הגרלה</h2>';
-
-                const callerGrid = document.createElement('div');
-                callerGrid.className = 'caller-grid';
-
-                for (let i = 0; i < count; i++) {
-                    const board = document.createElement('div');
-                    board.className = 'bingo-board';
-                    if (boardBg) board.style.backgroundImage = `url(${boardBg})`;
-
-                    const header = document.createElement('div');
-                    header.className = 'board-header';
-                    header.style.backgroundColor = hColor;
-                    header.textContent = `${title} #${i + 1}`;
-
-                    const grid = document.createElement('div');
-                    grid.className = 'grid-table';
-                    grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-
-                    const shuffled = [...pool].sort(() => 0.5 - Math.random()).slice(0, needed);
-                    shuffled.forEach(item => {
-                        const cell = document.createElement('div');
-                        cell.className = 'cell';
-                        if (item.type === 'img') {
-                            cell.innerHTML = `<img src="${item.value}">`;
-                        } else {
-                            cell.textContent = item.value;
-                            cell.style.color = wColor;
-                            cell.style.fontFamily = font;
-                            cell.style.fontWeight = '800';
-                            cell.style.fontSize = size > 4 ? '1.1rem' : '1.4rem';
-                        }
-                        grid.appendChild(cell);
-                    });
-
-                    board.appendChild(header);
-                    board.appendChild(grid);
-                    boardsOut.appendChild(board);
-                }
-
-                pool.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = 'caller-card';
-                    if (item.type === 'img') {
-                        card.innerHTML = `<img src="${item.value}">`;
-                    } else {
-                        card.textContent = item.value;
-                        card.style.color = wColor;
-                        card.style.fontFamily = font;
-                        card.style.fontSize = '2rem';
-                        card.style.fontWeight = '800';
-                    }
-                    callerGrid.appendChild(card);
-                });
-
-                callerOut.appendChild(callerGrid);
-                setLoading(false);
-                boardsOut.scrollIntoView({ behavior: 'smooth' });
-            }, 300);
-        }
-
-        const toBase64 = file => new Promise((res) => {
-            const r = new FileReader();
-            r.readAsDataURL(file);
-            r.onload = () => res(r.result);
+        pool.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'caller-card';
+          if (item.type === 'img') {
+            card.innerHTML = `<img src="${item.value}">`;
+          } else {
+            card.textContent = item.value;
+            card.style.color = wColor;
+            card.style.fontFamily = font;
+            card.style.fontSize = '2rem';
+            card.style.fontWeight = '800';
+          }
+          callerGrid.appendChild(card);
         });
 
-        function setLoading(s) { document.getElementById('loader').style.display = s ? 'flex' : 'none'; }
-        function clearPool() { if (confirm("למחוק הכל?")) { pool = []; renderPreview(); } }
-    </script>
+        callerOut.appendChild(callerGrid);
+        setLoading(false);
+        boardsOut.scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+    }
 
+    const toBase64 = file => new Promise((res) => {
+      const r = new FileReader();
+      r.readAsDataURL(file);
+      r.onload = () => res(r.result);
+    });
+
+    function setLoading(s) { document.getElementById('loader').style.display = s ? 'flex' : 'none'; }
+    function clearPool() { if (confirm("למחוק הכל?")) { pool = []; renderPreview(); } }
+  </script>
 </body>
 </html>

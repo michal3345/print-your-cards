@@ -1,517 +1,613 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>מחולל משחק דומינו אישי</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>מחולל משחק דומינו אישי 🀄✂️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --primary: #27ae60;
-            --bg: #f5f7fa;
-            --main-font: 'Assistant', system-ui, -apple-system, sans-serif;
-            --divider-color: #2c3e50;
-        }
+  <style>
+    :root {
+      --primary: #27ae60;
+      --primary-dark: #1e8449;
+      --paper-cream: #fbf8f1;
+      --paper-sage: #d5f0e0;
+      --paper-sand: #f7e7ce;
+      --paper-kraft: #e6ccb2;
+      --main-font: 'Rubik', 'Assistant', system-ui, -apple-system, sans-serif;
+      --divider-color: #2c3e50;
+      --paper-shadow: 0 12px 28px rgba(39, 174, 96, 0.11), 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
 
-        * {
-            box-sizing: border-box;
-            font-family: var(--main-font);
-        }
+    * {
+      box-sizing: border-box;
+      font-family: var(--main-font);
+    }
 
-        body {
-            background-color: var(--bg);
-            margin: 0;
-            padding: 20px;
-            color: #333;
-        }
+    body {
+      background-color: var(--paper-cream);
+      background-image: radial-gradient(rgba(39, 174, 96, 0.07) 1.5px, transparent 0);
+      background-size: 24px 24px;
+      margin: 0;
+      padding: 25px 20px 60px;
+      color: #2d3436;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
+    /* שכבות מגזרות נייר ברקע מותאמות לדומינו */
+    .paper-layer {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.08));
+    }
 
-        h1, h2, h3 {
-            text-align: center;
-            color: #2c3e50;
-        }
+    .paper-1 {
+      top: -70px;
+      right: -65px;
+      width: 330px;
+      height: 330px;
+      background: var(--paper-sage);
+      border-radius: 46% 54% 62% 38% / 44% 52% 48% 56%;
+      animation: floatDomino 10s ease-in-out infinite;
+    }
 
-        .creator-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            margin-bottom: 30px;
-        }
+    .paper-2 {
+      top: 38%;
+      left: -85px;
+      width: 280px;
+      height: 280px;
+      background: var(--paper-sand);
+      border-radius: 60% 40% 48% 52% / 54% 40% 60% 46%;
+      animation: floatDomino 12s ease-in-out infinite reverse;
+    }
 
-        .divider-color-picker {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            background: #f8fafc;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-        }
+    .paper-3 {
+      bottom: -80px;
+      right: 12%;
+      width: 360px;
+      height: 240px;
+      background: var(--paper-kraft);
+      border-radius: 52% 48% 35% 65% / 58% 38% 62% 42%;
+      animation: floatDomino 9s ease-in-out infinite;
+    }
 
-            .divider-color-picker label {
-                font-weight: bold;
-                margin: 0;
-            }
+    @keyframes floatDomino {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-13px) rotate(3deg); }
+    }
 
-            .divider-color-picker input[type="color"] {
-                border: none;
-                width: 40px;
-                height: 40px;
-                cursor: pointer;
-                background: transparent;
-            }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
 
-        .bulk-drop-zone {
-            border: 2px dashed var(--primary);
-            background: #f0fff4;
-            border-radius: 8px;
-            padding: 25px;
-            text-align: center;
-            cursor: pointer;
-            margin-bottom: 20px;
-            transition: background 0.2s, border-color 0.2s;
-        }
+    h1 {
+      text-align: center;
+      color: #1e6b3e;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      font-weight: 900;
+      margin: 0 auto 24px;
+      background: #ffffff;
+      display: table;
+      padding: 12px 34px;
+      border-radius: 26px;
+      box-shadow: var(--paper-shadow);
+      border: 3px dashed #55efc4;
+      transform: rotate(-0.7deg);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
 
-            .bulk-drop-zone:hover {
-                background: #dcffe4;
-                border-color: #219150;
-            }
+    h2, h3 {
+      text-align: center;
+      color: #2c3e50;
+      font-weight: 800;
+    }
 
-        .gallery-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+      to { opacity: 1; transform: scale(1) rotate(-0.7deg); }
+    }
 
-        .btn-danger-sm {
-            background: #e74c3c;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-        }
+    .creator-card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 26px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--paper-shadow);
+      margin-bottom: 30px;
+    }
 
-            .btn-danger-sm:hover {
-                background: #c0392b;
-            }
+    .divider-color-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      background: #f4fbf7;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 2px dashed #a3e4bd;
+    }
 
-        .images-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-            gap: 12px;
-            margin-bottom: 20px;
-            min-height: 50px;
-        }
+    .divider-color-picker label {
+      font-weight: 800;
+      margin: 0;
+      color: #1e6b3e;
+    }
 
-        .img-thumb-container {
-            position: relative;
-            width: 100%;
-            height: 100px;
-            border-radius: 6px;
-            overflow: hidden;
-            border: 1px solid #ccc;
-            background: #eee;
-        }
+    .divider-color-picker input[type="color"] {
+      border: none;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      background: transparent;
+      padding: 0;
+    }
 
-            .img-thumb-container img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
+    .bulk-drop-zone {
+      border: 3px dashed var(--primary);
+      background: linear-gradient(135deg, #f0fff4 0%, #e6fcf0 100%);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 22px;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 14px rgba(39, 174, 96, 0.08);
+    }
 
-        .delete-btn {
-            position: absolute;
-            top: 4px;
-            right: 4px;
-            background: rgba(231, 76, 60, 0.9);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 12px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
+    .bulk-drop-zone:hover {
+      background: #dcffe4;
+      border-color: var(--primary-dark);
+      transform: translateY(-3px) scale(1.01);
+    }
 
-            .delete-btn:hover {
-                background: #c0392b;
-            }
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      margin-bottom: 12px;
+    }
 
-        .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            width: 100%;
-            transition: background 0.2s;
-            margin-top: 10px;
-        }
+    .btn-danger-sm {
+      background: linear-gradient(180deg, #ff7675 0%, #e74c3c 100%);
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 #c0392b;
+      transition: transform 0.2s ease;
+    }
 
-            .btn:hover {
-                background: #219150;
-            }
+    .btn-danger-sm:hover {
+      transform: translateY(-2px);
+    }
 
-        .btn-print {
-            background: #2980b9;
-            margin-bottom: 20px;
-        }
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      min-height: 70px;
+      padding: 12px;
+      background: #fafcfb;
+      border-radius: 16px;
+      border: 2px dashed #dfe6e9;
+    }
 
-            .btn-print:hover {
-                background: #1c5980;
-            }
+    .img-thumb-container {
+      position: relative;
+      width: 100%;
+      height: 105px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
 
-        /* עיצוב במסך */
-        .domino-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto;
-        }
+    .img-thumb-container:hover {
+      transform: translateY(-3px) rotate(1deg);
+    }
 
-        .domino-card {
-            width: 11cm;
-            height: 4.8cm;
-            background: white;
-            border: 3px solid #2c3e50;
-            border-radius: 0px;
-            display: flex;
-            flex-direction: row;
-            position: relative;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-        }
+    .img-thumb-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .domino-half {
-            width: 50%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            overflow: hidden;
-        }
+    .delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(231, 76, 60, 0.95);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+      transition: transform 0.2s;
+    }
 
-        .domino-divider {
-            width: 4px;
-            background-color: var(--divider-color);
-            height: 100%;
-        }
+    .delete-btn:hover {
+      background: #c0392b;
+      transform: scale(1.15);
+    }
 
-        .domino-half img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
+    .btn {
+      background: linear-gradient(180deg, #2ecc71 0%, var(--primary) 100%);
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      font-size: 16.5px;
+      font-weight: 800;
+      border-radius: 16px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 6px 0 var(--primary-dark), 0 10px 20px rgba(39, 174, 96, 0.25);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin-top: 10px;
+    }
 
-        /* ספינר טעינה */
-        .loading-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.85);
-            z-index: 9999;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--primary-dark), 0 14px 24px rgba(39, 174, 96, 0.3);
+    }
 
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid #f3f3f3;
-            border-top: 5px solid var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
 
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
+    .btn-print {
+      background: linear-gradient(180deg, #3498db 0%, #2980b9 100%);
+      box-shadow: 0 6px 0 #1f618d, 0 10px 20px rgba(41, 128, 185, 0.25);
+      margin-bottom: 24px;
+    }
 
-            100% {
-                transform: rotate(360deg);
-            }
-        }
+    .btn-print:hover {
+      box-shadow: 0 8px 0 #1f618d, 0 14px 24px rgba(41, 128, 185, 0.3);
+    }
 
-        /* הגדרות הדפסה ומניעת חיתוך בשוליים */
-        @media print {
-            .no-print {
-                display: none !important;
-            }
+    /* עיצוב אבני הדומינו במסך */
+    .domino-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+    }
 
-            @page {
-                size: A4 portrait;
-                margin: 10mm; /* שוליים מוגדרים היטב */
-            }
+    .domino-card {
+      width: 11cm;
+      height: 4.8cm;
+      background: white;
+      border: 3px solid #2c3e50;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: row;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
 
-            html, body {
-                background: white !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                width: 100% !important;
-            }
+    .domino-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      z-index: 4;
+    }
 
-            .container {
-                max-width: 100% !important;
-                width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
+    .domino-half {
+      width: 50%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
 
-            #printArea {
-                display: flex !important;
-                flex-wrap: wrap !important;
-                justify-content: center !important;
-                align-items: flex-start !important;
-                gap: 6mm !important;
-                width: 100% !important;
-                margin: 0 auto !important;
-                padding: 0 !important;
-            }
+    .domino-divider {
+      width: 4px;
+      background-color: var(--divider-color);
+      height: 100%;
+    }
 
-            .domino-card {
-                box-shadow: none !important;
-                border: 2px solid #000 !important;
-                border-radius: 0px !important;
-                width: 8.8cm !important; /* רוחב מותאם שנכנס בבטחה ב-2 טורים בדף */
-                height: 4cm !important;
-                margin: 0 !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-        }
-    </style>
+    .domino-half img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* ספינר טעינה */
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(251, 248, 241, 0.92);
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .spinner {
+      width: 56px;
+      height: 56px;
+      border: 6px solid #d5f0e0;
+      border-top: 6px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .home-nav-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      border: 2px solid #e2e8f0;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .home-nav-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+      background-color: #f8fafc;
+      color: var(--primary);
+    }
+
+    .home-nav-btn .icon {
+      font-size: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .home-nav-btn:hover .icon {
+      transform: rotate(-10deg) scale(1.1);
+    }
+
+    @media print {
+      .no-print, .paper-layer, .home-nav-btn {
+        display: none !important;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      html, body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #printArea {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        gap: 6mm !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+      }
+
+      .domino-card {
+        box-shadow: none !important;
+        border: 2px solid #000 !important;
+        border-radius: 0px !important;
+        width: 8.8cm !important;
+        height: 4cm !important;
+        margin: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!-- כפתור חזרה לדף הבית - קוד עצמאי -->
-    <style>
-        .home-nav-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #ffffff;
-            color: #2c3e50;
-            text-decoration: none;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            padding: 10px 18px;
-            border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-            border: 1px solid #e2e8f0;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
+  <div class="paper-layer paper-1"></div>
+  <div class="paper-layer paper-2"></div>
+  <div class="paper-layer paper-3"></div>
 
-            .home-nav-btn:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-                background-color: #f8fafc;
-                color: #2b6cb0;
-            }
+  <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
+    <span class="icon">🏠</span>
+    <span>למשחקים אחרים</span>
+  </a>
 
-            .home-nav-btn .icon {
-                font-size: 18px;
-            }
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p style="margin-top: 15px; font-weight: 800; color: #1e6b3e; font-size: 1.1rem;" id="loadingText">✂️ מעבד...</p>
+  </div>
 
-        /* הסתרת הכפתור בזמן הדפסה */
-        @media print {
-            .home-nav-btn {
-                display: none !important;
-            }
-        }
-    </style>
+  <div class="container">
+    <div class="no-print">
+      <h1>🀄 מחולל משחק דומינו אישי ✂️</h1>
 
-    <a href="index.html" class="home-nav-btn" title="חזרה לדף המשחקים">
-        <span class="icon">🏠</span>
-        <span>למשחקים אחרים</span>
-    </a>
-    <!-- ספינר טעינה -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="spinner"></div>
-        <p style="margin-top: 15px; font-weight: bold; color: #2c3e50;" id="loadingText">מעבד...</p>
-    </div>
-
-    <div class="container">
-        <div class="no-print">
-            <h1>מחולל משחק דומינו אישי</h1>
-
-            <div class="creator-card">
-                <div class="divider-color-picker">
-                    <label for="dividerColor">צבע קו מפריד:</label>
-                    <input type="color" id="dividerColor" value="#2c3e50" onchange="updateDividerColor(this.value)">
-                </div>
-
-                <div class="bulk-drop-zone" onclick="document.getElementById('bulkFileInput').click()">
-                    <p style="margin: 0; font-size: 18px; font-weight: bold;">🖼️ טענו לכאן תמונות</p>
-                    <span style="font-size: 14px; color: #666;">ניתן להעלות תמונות מרובות בלחיצות חוזרות</span>
-                    <input type="file" id="bulkFileInput" accept="image/*" multiple style="display: none;" onchange="handleImagesUpload(event)">
-                </div>
-
-                <div class="gallery-header">
-                    <h3 style="margin: 0;">הפריטים בדומינו:</h3>
-                    <button class="btn-danger-sm" onclick="removeAllImages()">🗑️ הסר הכל</button>
-                </div>
-
-                <div class="images-grid" id="imagesGrid">
-                    <!-- תמונות יופיעו כאן -->
-                </div>
-
-                <button class="btn" onclick="generateDominoGame()">✨ צור אבני דומינו</button>
-            </div>
-
-            <button class="btn btn-print" onclick="printAndSave()">🖨️ הדפס / שמור כ-PDF</button>
+      <div class="creator-card">
+        <div class="divider-color-picker">
+          <label for="dividerColor">🎨 צבע קו מפריד בין הצדדים:</label>
+          <input type="color" id="dividerColor" value="#2c3e50" onchange="updateDividerColor(this.value)">
         </div>
 
-        <div id="printArea" class="domino-grid">
-            <!-- אבני הדומינו יופיעו כאן -->
+        <div class="bulk-drop-zone" onclick="document.getElementById('bulkFileInput').click()">
+          <p style="margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #1e6b3e;">🖼️ טענו לכאן תמונות לאבני הדומינו</p>
+          <span style="font-size: 14px; color: #576574;">ניתן להעלות תמונות מרובות בלחיצות חוזרות או בגרירה ✨</span>
+          <input type="file" id="bulkFileInput" accept="image/*" multiple style="display: none;" onchange="handleImagesUpload(event)">
         </div>
+
+        <div class="gallery-header">
+          <h3 style="margin: 0;">🧩 הפריטים בדומינו:</h3>
+          <button class="btn-danger-sm" onclick="removeAllImages()">🗑️ הסר הכל</button>
+        </div>
+
+        <div class="images-grid" id="imagesGrid"></div>
+
+        <button class="btn" onclick="generateDominoGame()">✨ צור אבני דומינו</button>
+      </div>
+
+      <button class="btn btn-print" onclick="printAndSave()">🖨️ הדפס / שמור כ-PDF</button>
     </div>
 
-    <script>
-        let loadedImages = [];
+    <div id="printArea" class="domino-grid"></div>
+  </div>
 
-        function showLoading(text) {
-            document.getElementById('loadingText').innerText = text;
-            document.getElementById('loadingOverlay').style.display = 'flex';
-        }
+  <script>
+    let loadedImages = [];
 
-        function hideLoading() {
-            document.getElementById('loadingOverlay').style.display = 'none';
-        }
+    function showLoading(text) {
+      document.getElementById('loadingText').innerText = text;
+      document.getElementById('loadingOverlay').style.display = 'flex';
+    }
 
-        function updateDividerColor(color) {
-            document.documentElement.style.setProperty('--divider-color', color);
-        }
+    function hideLoading() {
+      document.getElementById('loadingOverlay').style.display = 'none';
+    }
 
-        function handleImagesUpload(event) {
-            const files = Array.from(event.target.files).filter(f => f.type.startsWith('image/'));
-            if (files.length === 0) return;
+    function updateDividerColor(color) {
+      document.documentElement.style.setProperty('--divider-color', color);
+    }
 
-            showLoading('מעלה תמונות...');
+    function handleImagesUpload(event) {
+      const files = Array.from(event.target.files).filter(f => f.type.startsWith('image/'));
+      if (files.length === 0) return;
 
-            let loadedCount = 0;
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    loadedImages.push(e.target.result);
-                    loadedCount++;
-                    if (loadedCount === files.length) {
-                        renderImagesGrid();
-                        hideLoading();
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
+      showLoading('מעלה תמונות... 🖼️');
 
-            event.target.value = '';
-        }
-
-        function renderImagesGrid() {
-            const grid = document.getElementById('imagesGrid');
-            grid.innerHTML = '';
-
-            loadedImages.forEach((imgSrc, index) => {
-                const container = document.createElement('div');
-                container.className = 'img-thumb-container';
-                container.innerHTML = `
-                <img src="${imgSrc}">
-                <button class="delete-btn" title="הסר תמונה" onclick="removeImage(${index})">🗑️</button>
-              `;
-                grid.appendChild(container);
-            });
-        }
-
-        function removeImage(index) {
-            loadedImages.splice(index, 1);
+      let loadedCount = 0;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          loadedImages.push(e.target.result);
+          loadedCount++;
+          if (loadedCount === files.length) {
             renderImagesGrid();
+            hideLoading();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      event.target.value = '';
+    }
+
+    function renderImagesGrid() {
+      const grid = document.getElementById('imagesGrid');
+      grid.innerHTML = '';
+
+      loadedImages.forEach((imgSrc, index) => {
+        const container = document.createElement('div');
+        container.className = 'img-thumb-container';
+        container.innerHTML = `
+          <img src="${imgSrc}">
+          <button class="delete-btn" title="הסר תמונה" onclick="removeImage(${index})">🗑️</button>
+        `;
+        grid.appendChild(container);
+      });
+    }
+
+    function removeImage(index) {
+      loadedImages.splice(index, 1);
+      renderImagesGrid();
+    }
+
+    function removeAllImages() {
+      if (loadedImages.length === 0) return;
+      loadedImages = [];
+      renderImagesGrid();
+    }
+
+    function generateDominoGame() {
+      if (loadedImages.length < 2) {
+        alert('נא להעלות לפחות 2 תמונות כדי ליצור משחק דומינו');
+        return;
+      }
+
+      showLoading('מייצר אבני דומינו... 🀄');
+
+      setTimeout(() => {
+        const printArea = document.getElementById('printArea');
+        printArea.innerHTML = '';
+
+        for (let i = 0; i < loadedImages.length; i++) {
+          for (let j = i; j < loadedImages.length; j++) {
+            const card = document.createElement('div');
+            card.className = 'domino-card';
+
+            const imgA = loadedImages[i];
+            const imgB = loadedImages[j];
+
+            card.innerHTML = `
+              <div class="domino-half">
+                <img src="${imgA}">
+              </div>
+              <div class="domino-divider"></div>
+              <div class="domino-half">
+                <img src="${imgB}">
+              </div>
+            `;
+
+            printArea.appendChild(card);
+          }
         }
 
-        function removeAllImages() {
-            if (loadedImages.length === 0) return;
-            loadedImages = [];
-            renderImagesGrid();
-        }
+        hideLoading();
+      }, 300);
+    }
 
-        function generateDominoGame() {
-            if (loadedImages.length < 2) {
-                alert('נא להעלות לפחות 2 תמונות כדי ליצור משחק דומינו');
-                return;
-            }
-
-            showLoading('מייצר אבני דומינו...');
-
-            setTimeout(() => {
-                const printArea = document.getElementById('printArea');
-                printArea.innerHTML = '';
-
-                for (let i = 0; i < loadedImages.length; i++) {
-                    for (let j = i; j < loadedImages.length; j++) {
-                        const card = document.createElement('div');
-                        card.className = 'domino-card';
-
-                        const imgA = loadedImages[i];
-                        const imgB = loadedImages[j];
-
-                        card.innerHTML = `
-                    <div class="domino-half">
-                      <img src="${imgA}">
-                    </div>
-                    <div class="domino-divider"></div>
-                    <div class="domino-half">
-                      <img src="${imgB}">
-                    </div>
-                  `;
-
-                        printArea.appendChild(card);
-                    }
-                }
-
-                hideLoading();
-            }, 300);
-        }
-
-        function printAndSave() {
-            showLoading('מכין להדפסה...');
-            setTimeout(() => {
-                hideLoading();
-                window.print();
-            }, 500);
-        }
-    </script>
-
+    function printAndSave() {
+      showLoading('מכין להדפסה... 🖨️');
+      setTimeout(() => {
+        hideLoading();
+        window.print();
+      }, 500);
+    }
+  </script>
 </body>
 </html>
