@@ -995,10 +995,12 @@
         const cardIndexesList = generateProjectivePlaneIndexes(n);
 
         renderDeck(cardIndexesList, itemsPerCard, totalRequiredImages);
+        if (window.trackGame) trackGame('make', { cards: totalRequiredImages, imagesPerCard: itemsPerCard });
         showLoader(false);
         showToast('הקלפים נוצרו בהצלחה! 🎉', 'success');
       }, 500);
     }
   </script>
+  <script src="tracking.js" data-game="dobble"></script>
 </body>
 </html>

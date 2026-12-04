@@ -1014,6 +1014,7 @@
         triggerToast('✨ הערכה נוצרה בהצלחה!');
       }
 
+      if (window.trackGame) trackGame('make', { pairs: pairs.length, edited: editingIndex !== null });
       resetForm();
       renderAllSets();
     }
@@ -1139,5 +1140,6 @@
       generateCardInputs();
     };
   </script>
+  <script src="tracking.js" data-game="match-puzzle"></script>
 </body>
 </html>

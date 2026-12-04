@@ -800,8 +800,10 @@
       const output = document.getElementById('outputArea');
       output.innerHTML = '';
       output.appendChild(resultCard);
+      if (window.trackGame) trackGame('make', { copies: copies });
       resultCard.scrollIntoView({ behavior: 'smooth' });
     }
   </script>
+  <script src="tracking.js" data-game="double-puzzle"></script>
 </body>
 </html>

@@ -759,6 +759,7 @@
 
         callerOut.appendChild(callerGrid);
         setLoading(false);
+        if (window.trackGame) trackGame('make', { boards: count, gridSize: size, items: pool.length });
         boardsOut.scrollIntoView({ behavior: 'smooth' });
       }, 300);
     }
@@ -772,5 +773,6 @@
     function setLoading(s) { document.getElementById('loader').style.display = s ? 'flex' : 'none'; }
     function clearPool() { if (confirm("למחוק הכל?")) { pool = []; renderPreview(); } }
   </script>
+  <script src="tracking.js" data-game="bingo"></script>
 </body>
 </html>
