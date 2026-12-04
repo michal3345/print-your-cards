@@ -598,6 +598,7 @@
         }
 
         hideLoading();
+        if (window.trackGame) trackGame('make', { tiles: printArea.children.length, images: loadedImages.length });
       }, 300);
     }
 
@@ -609,5 +610,6 @@
       }, 500);
     }
   </script>
+  <script src="tracking.js" data-game="domino"></script>
 </body>
 </html>

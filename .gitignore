@@ -5,3 +5,6 @@
 /.vs
 /.gitignore
 /.gitignore
+/.vs
+node_modules
+.netlify

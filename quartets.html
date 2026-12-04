@@ -958,6 +958,7 @@
         triggerToast('✨ הרביעייה נוצרה בהצלחה!');
       }
 
+      if (window.trackGame) trackGame('make', { category: title, edited: editingIndex !== null });
       resetForm();
       renderAllQuartets();
     }
@@ -1056,5 +1057,6 @@
       document.getElementById('themeColor').value = getRandomColor();
     };
   </script>
+  <script src="tracking.js" data-game="quartets"></script>
 </body>
 </html>

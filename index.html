@@ -322,6 +322,41 @@
     .card:nth-child(6) { animation-delay: 0.40s; }
     .card:nth-child(7) { animation-delay: 0.47s; }
 
+    /* כפתור לב - "אהבתי" */
+    .like-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #ffe0e3;
+      border-radius: 20px;
+      padding: 5px 10px 5px 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background 0.2s;
+    }
+    .like-btn:hover { transform: scale(1.1); border-color: var(--paper-coral); }
+    .like-btn:focus-visible { outline: 3px solid var(--paper-coral); outline-offset: 2px; }
+    .like-btn svg { width: 18px; height: 18px; display: block; }
+    .like-btn svg path { fill: none; stroke: #e84393; stroke-width: 2.2; transition: fill 0.2s; }
+    .like-btn.liked { background: #fff0f3; border-color: #ff9aa2; color: #e84393; }
+    .like-btn.liked svg path { fill: #e84393; }
+    .like-btn.pop svg { animation: heartPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .like-count:empty { display: none; }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.45); }
+      100% { transform: scale(1); }
+    }
+
     footer {
       margin-top: 50px;
       display: inline-block;
@@ -352,35 +387,35 @@
     </div>
 
     <div class="games-grid">
-      <a href="quartets.html" class="card card-quartets">
+      <a href="quartets.html" data-game="quartets" class="card card-quartets">
         <div class="card-icon-wrap">🎴</div>
         <div class="card-title">רביעיות</div>
         <div class="card-desc">יוצר קלפי רביעיות אישיים עם תמונות וקטגוריות משלכם</div>
         <span class="card-cta">יאללה לעצב ✨</span>
       </a>
 
-      <a href="dobble.html" class="card card-dobble">
+      <a href="dobble.html" data-game="dobble" class="card card-dobble">
         <div class="card-icon-wrap">🔍</div>
         <div class="card-title">דאבל</div>
         <div class="card-desc">משחק זיהוי מהיר שבו תמיד יש איור אחד משותף</div>
         <span class="card-cta">יאללה לעצב ✨</span>
       </a>
 
-      <a href="bingo.html" class="card card-bingo">
+      <a href="bingo.html" data-game="bingo" class="card card-bingo">
         <div class="card-icon-wrap">🎰</div>
         <div class="card-title">בינגו</div>
         <div class="card-desc">מחולל לוחות בינגו וכרטיסי הגרלה מתמונות ומילים</div>
         <span class="card-cta">יאללה לעצב ✨</span>
       </a>
 
-      <a href="domino.html" class="card card-domino">
+      <a href="domino.html" data-game="domino" class="card card-domino">
         <div class="card-icon-wrap">🀄</div>
         <div class="card-title">דומינו</div>
         <div class="card-desc">יוצר סט אבני דומינו מאוירות מוכן לגזירה והדפסה</div>
         <span class="card-cta">יאללה לעצב ✨</span>
       </a>
 
-      <a href="Puzzle.html" class="card card-puzzle">
+      <a href="Puzzle.html" data-game="puzzle" class="card card-puzzle">
         <span class="new-tag">חדש! ✨</span>
         <div class="card-icon-wrap">🧩</div>
         <div class="card-title">פאזל צורות</div>
@@ -388,14 +423,14 @@
         <span class="card-cta">יאללה לעצב ✨</span>
       </a>
 
-      <a href="Puzzel2Diff.html" class="card card-match">
+      <a href="Puzzel2Diff.html" data-game="match-puzzle" class="card card-match">
         <div class="card-icon-wrap">🧩👀</div>
         <div class="card-title">מאטצ' פאזל</div>
         <div class="card-desc">ערכת פאזלים של 2 חלקים להתאמת תמונה לטקסט או תמונה לתמונה</div>
         <span class="card-cta">יאללה לעצב ✨</span>
       </a>
 
-      <a href="doublePuzzle.html" class="card card-double">
+      <a href="doublePuzzle.html" data-game="double-puzzle" class="card card-double">
         <div class="card-icon-wrap">🧩✌️</div>
         <div class="card-title">דאבל פאזל</div>
         <div class="card-desc">ערכת פאזלים זוגיים שחוצים כל תמונה לשני חלקים מתאימים</div>
@@ -406,5 +441,67 @@
     <footer>©️ מיכל אליאך • עוצב באהבה למשחקים משפחתיים ✂️🎨</footer>
   </div>
 
+  <script src="tracking.js"></script>
+  <script>
+    (function () {
+      var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 3.9 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+      var visitorId = window.getVisitorId ? window.getVisitorId() : null;
+      var state = { counts: {}, liked: [] };
+      var buttons = {};
+
+      function render() {
+        Object.keys(buttons).forEach(function (game) {
+          var btn = buttons[game];
+          var isLiked = state.liked.indexOf(game) !== -1;
+          var n = state.counts[game] || 0;
+          btn.classList.toggle('liked', isLiked);
+          btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+          btn.setAttribute('aria-label', isLiked ? 'ביטול אהבתי' : 'אהבתי');
+          btn.title = isLiked ? 'ביטול אהבתי' : 'אהבתי ❤️';
+          btn.querySelector('.like-count').textContent = n > 0 ? n : '';
+        });
+      }
+
+      document.querySelectorAll('.card[data-game]').forEach(function (card) {
+        var game = card.dataset.game;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'like-btn';
+        btn.innerHTML = HEART + '<span class="like-count"></span>';
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!visitorId) return;
+          var wasLiked = state.liked.indexOf(game) !== -1;
+          // optimistic update
+          if (wasLiked) {
+            state.liked = state.liked.filter(function (g) { return g !== game; });
+            state.counts[game] = Math.max(0, (state.counts[game] || 1) - 1);
+          } else {
+            state.liked.push(game);
+            state.counts[game] = (state.counts[game] || 0) + 1;
+            btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+          }
+          render();
+          fetch('/api/likes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ game: game, visitorId: visitorId, liked: !wasLiked })
+          })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) { if (data) { state = data; render(); } })
+            .catch(function () {});
+        });
+        card.appendChild(btn);
+        buttons[game] = btn;
+      });
+
+      render();
+      fetch('/api/likes' + (visitorId ? '?visitorId=' + encodeURIComponent(visitorId) : ''))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) { if (data) { state = data; render(); } })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
